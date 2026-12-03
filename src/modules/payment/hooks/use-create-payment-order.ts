@@ -6,7 +6,14 @@ import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { CreatePaymentOrderDoc } from '../graphql';
 import type { InitiatePaymentOptions, RazorpayInstance, RazorpaySuccessResponse } from '../types';
-import { cleanupRazorpay, closeRazorpayInstance, initializeRazorpay, openRazorpayCheckout } from '../utils';
+import {
+  cleanupRazorpay,
+  closeRazorpayInstance,
+  initializeRazorpay,
+  isAlreadyUnlockedError,
+  openRazorpayCheckout,
+  PAYMENT_UNCONFIRMED_MESSAGE,
+} from '../utils';
 import { useVerifyPayment } from './use-verify-payment';
 
 export const useCreatePaymentOrder = () => {
@@ -26,6 +33,10 @@ export const useCreatePaymentOrder = () => {
 
   const [createOrderMutation, { data, loading, error }] = useMutation(CreatePaymentOrderDoc, {
     onError: (error) => {
+      setIsProcessing(false);
+      // The dialog handles this one by reloading the report
+      if (isAlreadyUnlockedError(error)) return;
+
       console.error('Payment order creation error:', error);
 
       capturePaymentError(error, undefined, undefined);
@@ -35,8 +46,7 @@ export const useCreatePaymentOrder = () => {
       const errorMessage = isDev
         ? `Failed to create payment order. ${error.message}`
         : 'Failed to create payment order. Please try again.';
-      toast.error(errorMessage);
-      setIsProcessing(false);
+      toast.error(errorMessage, { id: 'payment-error' });
     },
   });
 
@@ -83,12 +93,8 @@ export const useCreatePaymentOrder = () => {
           coupon_applied: orderData.couponApplied,
         });
 
-        // Show success message
-        toast.success(
-          orderData.couponMessage || 'Your detailed report is unlocked.'
-        );
-
         setIsProcessing(false);
+        cleanupRazorpay();
 
         // The backend recorded the payment and unlocked the result
         onSuccess();
@@ -152,14 +158,12 @@ export const useCreatePaymentOrder = () => {
               // Step 5: Notify success; the caller refetches the report
               onSuccess();
             } else {
-              toast.error(
-                verificationResult.message || 'Payment verification failed. Please contact support.'
-              );
+              toast.error(PAYMENT_UNCONFIRMED_MESSAGE, { duration: Infinity });
             }
           } catch (verifyError) {
             console.error('Payment verification error:', verifyError);
             posthog.captureException(verifyError);
-            toast.error('Failed to verify payment. Please contact support.');
+            toast.error(PAYMENT_UNCONFIRMED_MESSAGE, { duration: Infinity });
           } finally {
             setIsProcessing(false);
             closeRazorpayInstance(razorpayInstanceRef.current);

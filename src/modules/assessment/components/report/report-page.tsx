@@ -8,10 +8,12 @@ import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import posthog from 'posthog-js';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { toast } from 'sonner';
 import { AssessmentResultsPage } from '../assessment-results-page';
 import { LockedReport } from './locked-report';
 import { ReportNav } from './report-nav';
+import { UnlockDialog } from './unlock-dialog';
 
 type UnlockLocation = 'nav' | 'footer';
 
@@ -20,6 +22,7 @@ const ReportContent = ({ resultId }: { resultId: string }) => {
   const { report, loading, error, refetch } = useResultReport(resultId);
   const { downloadReport, isDownloading } = useDownloadReport();
   const trackedResultId = useRef<string | null>(null);
+  const [isUnlockOpen, setIsUnlockOpen] = useState(false);
 
   const backPath = isAdminView ? '/admin/assessment' : '/assessment';
   const backLabel = isAdminView ? 'Back to Admin Dashboard' : 'Back to Dashboard';
@@ -34,6 +37,7 @@ const ReportContent = ({ resultId }: { resultId: string }) => {
   const handleUnlock = useCallback(
     (location: UnlockLocation) => {
       posthog.capture('unlock_clicked', { result_id: resultId, location });
+      setIsUnlockOpen(true);
     },
     [resultId]
   );
@@ -45,6 +49,12 @@ const ReportContent = ({ resultId }: { resultId: string }) => {
     () => void downloadReport({ resultId }),
     [downloadReport, resultId]
   );
+
+  const handleUnlocked = useCallback(() => {
+    posthog.capture('report_unlocked', { result_id: resultId });
+    toast.success('Your report is unlocked.');
+    void refetch();
+  }, [refetch, resultId]);
 
   if (!report && loading) {
     return (
@@ -98,6 +108,12 @@ const ReportContent = ({ resultId }: { resultId: string }) => {
         />
         <LockedReport report={report} onUnlockClick={handleFooterUnlockClick} />
       </div>
+      <UnlockDialog
+        open={isUnlockOpen}
+        onOpenChange={setIsUnlockOpen}
+        report={report}
+        onUnlocked={handleUnlocked}
+      />
     </div>
   );
 };

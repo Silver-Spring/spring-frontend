@@ -1,24 +1,9 @@
 import { useMutation } from '@apollo/client/react';
-import { toast } from 'sonner';
 import { VerifyPaymentDoc } from '../graphql';
 
 export const useVerifyPayment = () => {
-  const [verifyPaymentMutation, { data, loading, error }] = useMutation(VerifyPaymentDoc, {
-    onCompleted: async (data) => {
-      if (!data.verifyPayment?.success) {
-        toast.error('Payment verification failed. Please contact support.');
-      }
-    },
-    onError: (error) => {
-      console.error('Payment verification error:', error);
-      // Only show technical details in development
-      const isDev = process.env.NODE_ENV === 'development';
-      const errorMessage = isDev
-        ? `Payment verification failed. ${error.message}`
-        : 'Payment verification failed. Please contact support.';
-      toast.error(errorMessage);
-    },
-  });
+  // The caller reports failures: money may already have been taken
+  const [verifyPaymentMutation, { data, loading, error }] = useMutation(VerifyPaymentDoc);
 
   const verifyPayment = async (
     orderId: string,
