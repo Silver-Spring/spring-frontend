@@ -7433,6 +7433,7 @@ export enum ReminderType {
   PaidNoTest = 'PAID_NO_TEST',
   PaymentAbandoned = 'PAYMENT_ABANDONED',
   PaymentFailed = 'PAYMENT_FAILED',
+  ResultLocked = 'RESULT_LOCKED',
   SignupIdle = 'SIGNUP_IDLE',
   TestIncomplete = 'TEST_INCOMPLETE',
   WebinarInvite = 'WEBINAR_INVITE',
