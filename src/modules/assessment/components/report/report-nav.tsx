@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { Download } from 'lucide-react';
 import { formatReportPrice, type Report } from './report-theme';
 
 const CHAPTERS = [
@@ -29,7 +30,7 @@ export const ReportNav = ({
   return (
     <nav aria-label="Your report" className="flex flex-col gap-5 lg:sticky lg:top-24 lg:w-[260px] lg:shrink-0">
       <div className="flex flex-col gap-0.5">
-        <span className="text-[15px] text-muted-foreground">Your result</span>
+        <span className="text-[15px] text-muted-foreground">{isLocked ? 'Your result' : 'Your report'}</span>
         <span className="text-[52px] font-bold leading-[1.05] tracking-[-0.035em] text-primary tabular-nums">
           {report.totalScore}
           <span className="text-xl font-normal tracking-normal text-muted-foreground">
@@ -81,13 +82,19 @@ export const ReportNav = ({
             </span>
           </>
         ) : (
-          <Button
-            className="h-auto min-h-12 whitespace-normal px-4 text-base font-semibold"
-            onClick={onDownloadClick}
-            disabled={isDownloading}
-          >
-            {isDownloading ? 'Preparing…' : 'Download your PDF'}
-          </Button>
+          <>
+            <Button
+              className="h-auto min-h-12 gap-2.5 whitespace-normal px-4 text-base font-semibold"
+              onClick={onDownloadClick}
+              disabled={isDownloading}
+            >
+              <Download aria-hidden="true" className="size-[18px]" />
+              {isDownloading ? 'Preparing…' : 'Download your PDF report'}
+            </Button>
+            <span className="text-[13px] text-muted-foreground">
+              Print it, or share it with the people planning this phase with you.
+            </span>
+          </>
         )}
       </div>
     </nav>

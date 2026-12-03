@@ -30,3 +30,8 @@ export const REPORT_SECTION =
 export const REPORT_HEADING = 'text-[32px] font-bold leading-[38px] tracking-[-0.025em]';
 export const REPORT_LEAD = 'max-w-[58ch] text-lg leading-[30px]';
 export const REPORT_NOTE = 'text-sm text-muted-foreground';
+
+export type FullReport = NonNullable<Report['full']>;
+export type ReportSectionResult = FullReport['sections'][number];
+
+export const shortAreaName = (name: string): string => name.replace(/\s+Readiness$/i, '');

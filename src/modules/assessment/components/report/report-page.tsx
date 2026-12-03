@@ -10,10 +10,10 @@ import { useSearchParams } from 'next/navigation';
 import posthog from 'posthog-js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { AssessmentResultsPage } from '../assessment-results-page';
 import { LockedReport } from './locked-report';
 import { ReportNav } from './report-nav';
 import { UnlockDialog } from './unlock-dialog';
+import { UnlockedReport } from './unlocked-report';
 
 type UnlockLocation = 'nav' | 'footer';
 
@@ -45,10 +45,13 @@ const ReportContent = ({ resultId }: { resultId: string }) => {
   const handleNavUnlockClick = useCallback(() => handleUnlock('nav'), [handleUnlock]);
   const handleFooterUnlockClick = useCallback(() => handleUnlock('footer'), [handleUnlock]);
   const handleRetry = useCallback(() => void refetch(), [refetch]);
-  const handleDownloadClick = useCallback(
-    () => void downloadReport({ resultId }),
-    [downloadReport, resultId]
-  );
+  const handleDownloadClick = useCallback(() => {
+    posthog.capture('report_downloaded', {
+      result_id: resultId,
+      total_readiness_index: report?.totalScore,
+    });
+    void downloadReport({ resultId });
+  }, [downloadReport, report, resultId]);
 
   const handleUnlocked = useCallback(() => {
     posthog.capture('report_unlocked', { result_id: resultId });
@@ -86,10 +89,6 @@ const ReportContent = ({ resultId }: { resultId: string }) => {
     );
   }
 
-  if (report.full) {
-    return <AssessmentResultsPage resultId={resultId} />;
-  }
-
   return (
     <div className="mx-auto max-w-[1200px] px-4 pb-16 pt-4 sm:px-8">
       <Link
@@ -106,7 +105,11 @@ const ReportContent = ({ resultId }: { resultId: string }) => {
           onDownloadClick={handleDownloadClick}
           isDownloading={isDownloading}
         />
-        <LockedReport report={report} onUnlockClick={handleFooterUnlockClick} />
+        {report.full ? (
+          <UnlockedReport report={report} />
+        ) : (
+          <LockedReport report={report} onUnlockClick={handleFooterUnlockClick} />
+        )}
       </div>
       <UnlockDialog
         open={isUnlockOpen}
