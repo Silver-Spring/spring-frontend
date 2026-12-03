@@ -4824,40 +4824,6 @@ export type GenderCohort = {
   totalScore: CohortTotalScore;
 };
 
-/** A connection to a list of `GetDemographicCohortStatsRecord` values. */
-export type GetDemographicCohortStatsConnection = {
-  __typename?: 'GetDemographicCohortStatsConnection';
-  /** A list of edges which contains the `GetDemographicCohortStatsRecord` and cursor to aid in pagination. */
-  edges: Array<GetDemographicCohortStatsEdge>;
-  /** A list of `GetDemographicCohortStatsRecord` objects. */
-  nodes: Array<GetDemographicCohortStatsRecord>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `GetDemographicCohortStatsRecord` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `GetDemographicCohortStatsRecord` edge in the connection. */
-export type GetDemographicCohortStatsEdge = {
-  __typename?: 'GetDemographicCohortStatsEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `GetDemographicCohortStatsRecord` at the end of the edge. */
-  node: GetDemographicCohortStatsRecord;
-};
-
-export type GetDemographicCohortStatsRecord = {
-  __typename?: 'GetDemographicCohortStatsRecord';
-  avgLifestyleScore?: Maybe<Scalars['BigFloat']['output']>;
-  avgMentalScore?: Maybe<Scalars['BigFloat']['output']>;
-  avgPhysicalScore?: Maybe<Scalars['BigFloat']['output']>;
-  avgPsychologicalScore?: Maybe<Scalars['BigFloat']['output']>;
-  avgSocialScore?: Maybe<Scalars['BigFloat']['output']>;
-  avgTotalReadinessIndex?: Maybe<Scalars['BigFloat']['output']>;
-  cohortType?: Maybe<Scalars['String']['output']>;
-  totalAssessments?: Maybe<Scalars['Int']['output']>;
-};
-
 export type GrantAdminAccessInput = {
   userId: Scalars['UUID']['input'];
 };
@@ -6495,8 +6461,6 @@ export type Query = {
   getCoupleResults?: Maybe<CoupleResultsPayload>;
   /** Get the current status of a couples assessment (both partners' progress). */
   getCoupleStatus?: Maybe<CoupleStatusPayload>;
-  /** Reads and enables pagination through a set of `GetDemographicCohortStatsRecord`. */
-  getDemographicCohortStats?: Maybe<GetDemographicCohortStatsConnection>;
   getInterpretationBand?: Maybe<AssessmentInterpretationBand>;
   /** Returns the interpretation band for a given score */
   getInterpretationBandForScore?: Maybe<AssessmentInterpretationBand>;
@@ -7061,19 +7025,6 @@ export type QueryGetCoupleResultsArgs = {
 /** The root query type which gives access points into the data universe. */
 export type QueryGetCoupleStatusArgs = {
   coupleId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryGetDemographicCohortStatsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  pAssessmentTypeCode?: InputMaybe<Scalars['String']['input']>;
-  pUserAge?: InputMaybe<Scalars['Int']['input']>;
-  pUserGender?: InputMaybe<Scalars['String']['input']>;
 };
 
 
