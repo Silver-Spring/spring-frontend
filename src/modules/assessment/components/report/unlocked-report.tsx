@@ -4,6 +4,7 @@ import { RichText } from '@/components/ui/rich-text';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import { CompareBars } from './compare-bars';
+import { PdfShowcase } from './pdf-showcase';
 import { ReadinessWheel } from './readiness-wheel';
 import {
   dimensionTheme,
@@ -62,7 +63,13 @@ const AreaDetail = ({ section, total, cohortLabel }: AreaDetailProps) => (
   </div>
 );
 
-export const UnlockedReport = ({ report }: { report: Report }) => {
+interface UnlockedReportProps {
+  report: Report;
+  onDownloadClick: () => void;
+  isDownloading: boolean;
+}
+
+export const UnlockedReport = ({ report, onDownloadClick, isDownloading }: UnlockedReportProps) => {
   const [selected, setSelected] = useState(0);
   const full = report.full;
   if (!full) return null;
@@ -178,6 +185,8 @@ export const UnlockedReport = ({ report }: { report: Report }) => {
           </ol>
         </section>
       )}
+
+      <PdfShowcase onDownloadClick={onDownloadClick} isDownloading={isDownloading} />
     </div>
   );
 };

@@ -106,7 +106,11 @@ const ReportContent = ({ resultId }: { resultId: string }) => {
           isDownloading={isDownloading}
         />
         {report.full ? (
-          <UnlockedReport report={report} />
+          <UnlockedReport
+            report={report}
+            onDownloadClick={handleDownloadClick}
+            isDownloading={isDownloading}
+          />
         ) : (
           <LockedReport report={report} onUnlockClick={handleFooterUnlockClick} />
         )}
