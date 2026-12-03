@@ -356,6 +356,8 @@ export type UpdateTemplateContentInput = {
 export type ValidateCouponInput = {
   assessmentType?: string | null | undefined;
   code: string;
+  /** Price the coupon against the workbook instead of an assessment. */
+  forWorkbook?: boolean | null | undefined;
 };
 
 export type VerifyWorkbookPaymentInput = {

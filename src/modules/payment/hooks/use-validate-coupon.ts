@@ -8,11 +8,13 @@ export const useValidateCoupon = () => {
 
   const validateCoupon = async (
     code: string,
-    assessmentType: AssessmentTypeCode = DEFAULT_ASSESSMENT_TYPE
+    assessmentType: AssessmentTypeCode = DEFAULT_ASSESSMENT_TYPE,
+    forWorkbook = false
   ) => {
     const input: ValidateCouponInput = {
       code: code.trim().toUpperCase(),
       assessmentType,
+      forWorkbook,
     };
 
     const result = await validateCouponMutation({

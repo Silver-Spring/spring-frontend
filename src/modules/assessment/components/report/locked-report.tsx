@@ -142,8 +142,8 @@ export const LockedReport = ({ report, onUnlockClick }: LockedReportProps) => {
         </p>
         <PlaceholderCharts colors={areas.map((area) => area.color)} />
         <span className={REPORT_NOTE}>
-          Your scores beside people your age and your gender. Cohort comparisons are for context and do
-          not mean better or worse.
+          Your scores beside others who have taken the assessment. Cohort comparisons are for context
+          and do not mean better or worse.
         </span>
       </section>
 

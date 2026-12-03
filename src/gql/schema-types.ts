@@ -4253,7 +4253,8 @@ export type CouponUsageRecord = {
   couponId: Scalars['UUID']['output'];
   discountAmount: Scalars['Int']['output'];
   id: Scalars['UUID']['output'];
-  paymentId: Scalars['UUID']['output'];
+  /** Null when the coupon was used on the workbook. */
+  paymentId?: Maybe<Scalars['UUID']['output']>;
   usedAt: Scalars['Datetime']['output'];
   userEmail?: Maybe<Scalars['String']['output']>;
   userId: Scalars['UUID']['output'];
@@ -8704,6 +8705,8 @@ export type UsersWithoutAssessmentPayload = {
 export type ValidateCouponInput = {
   assessmentType?: InputMaybe<Scalars['String']['input']>;
   code: Scalars['String']['input'];
+  /** Price the coupon against the workbook instead of an assessment. */
+  forWorkbook?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type ValidateCouponPayload = {

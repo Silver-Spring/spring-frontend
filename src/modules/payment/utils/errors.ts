@@ -3,4 +3,4 @@ export const isAlreadyUnlockedError = (error: Error): boolean =>
   error.message.includes('Report already unlocked');
 
 export const PAYMENT_UNCONFIRMED_MESSAGE =
-  'Payment received but not confirmed yet. Refresh in a minute; do not pay again.';
+  'We could not confirm your payment yet. If money left your account, do not pay again; refresh in a minute.';

@@ -26,7 +26,7 @@ const CHAPTERS = [
   },
   {
     title: 'How you compare',
-    text: 'Your scores beside people your age and your gender, drawn as clear charts.',
+    text: 'Your scores beside others who have taken the assessment, drawn as clear charts.',
   },
   {
     title: 'Every part of your life after work',

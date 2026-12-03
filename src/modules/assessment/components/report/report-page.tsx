@@ -59,6 +59,11 @@ const ReportContent = ({ resultId }: { resultId: string }) => {
     void refetch();
   }, [refetch, resultId]);
 
+  const handleAlreadyUnlocked = useCallback(() => {
+    toast.info('This report is already unlocked.');
+    void refetch();
+  }, [refetch]);
+
   if (!report && loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
@@ -120,6 +125,7 @@ const ReportContent = ({ resultId }: { resultId: string }) => {
         onOpenChange={setIsUnlockOpen}
         report={report}
         onUnlocked={handleUnlocked}
+        onAlreadyUnlocked={handleAlreadyUnlocked}
       />
     </div>
   );

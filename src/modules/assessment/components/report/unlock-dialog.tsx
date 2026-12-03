@@ -20,7 +20,7 @@ import { formatReportPrice, type Report } from './report-theme';
 
 const INCLUDES = [
   'What each of your five scores means for you',
-  'How you compare by age, gender and all users',
+  'How you compare with others who have taken the assessment',
   'Your five-dimension profile chart',
   'Your five recommended actions',
   'A PDF report to download and keep',
@@ -31,9 +31,11 @@ interface UnlockDialogProps {
   onOpenChange: (open: boolean) => void;
   report: Report;
   onUnlocked: () => void;
+  /** The result turned out to be open already, so nothing was bought. */
+  onAlreadyUnlocked: () => void;
 }
 
-export const UnlockDialog = ({ open, onOpenChange, report, onUnlocked }: UnlockDialogProps) => {
+export const UnlockDialog = ({ open, onOpenChange, report, onUnlocked, onAlreadyUnlocked }: UnlockDialogProps) => {
   const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
   const { initiatePayment, isProcessing } = usePayment();
   const total = coupon?.finalAmount ?? report.priceAmount;
@@ -41,7 +43,7 @@ export const UnlockDialog = ({ open, onOpenChange, report, onUnlocked }: UnlockD
   const handlePaymentFailure = (error: RazorpayErrorResponse | Error) => {
     if (error instanceof Error) {
       if (isAlreadyUnlockedError(error)) {
-        onUnlocked();
+        onAlreadyUnlocked();
         return;
       }
       toast.error('Payment failed. Please try again.', { id: 'payment-error' });
