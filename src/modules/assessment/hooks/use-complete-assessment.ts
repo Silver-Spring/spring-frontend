@@ -13,7 +13,7 @@ export const useCompleteAssessment = () => {
       onCompleted: (data) => {
         if (data.completeAssessment?.success) {
           clearCurrentSession();
-          toast.success(data.completeAssessment?.message || 'Assessment completed! Results have been emailed to you.');
+          toast.success(data.completeAssessment?.message || 'Assessment completed!');
         } else {
           toast.error(data.completeAssessment?.message || 'Failed to complete assessment. Please try again or contact support.');
         }
@@ -39,10 +39,9 @@ export const useCompleteAssessment = () => {
     });
 
     return {
-      result: result.data?.completeAssessment?.result || null,
+      resultId: result.data?.completeAssessment?.resultId || null,
       success: result.data?.completeAssessment?.success || false,
       message: result.data?.completeAssessment?.message || null,
-      pdfPath: result.data?.completeAssessment?.pdfPath || null,
     };
   };
 

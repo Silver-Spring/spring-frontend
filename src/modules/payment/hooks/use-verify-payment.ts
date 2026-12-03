@@ -1,6 +1,6 @@
 import { useMutation } from '@apollo/client/react';
 import { toast } from 'sonner';
-import { VerifyPaymentDoc, CheckPaymentStatusDoc } from '../graphql';
+import { VerifyPaymentDoc } from '../graphql';
 
 export const useVerifyPayment = () => {
   const [verifyPaymentMutation, { data, loading, error }] = useMutation(VerifyPaymentDoc, {
@@ -17,24 +17,6 @@ export const useVerifyPayment = () => {
         ? `Payment verification failed. ${error.message}`
         : 'Payment verification failed. Please contact support.';
       toast.error(errorMessage);
-    },
-    // Optimistic UI update: immediately update cache on successful verification
-    update(cache, { data }) {
-      if (data?.verifyPayment?.success && data.verifyPayment.paymentId) {
-        cache.writeQuery({
-          query: CheckPaymentStatusDoc,
-          data: {
-            currentUserPaymentStatus: {
-              hasPaid: true,
-              paymentId: data.verifyPayment.paymentId,
-              status: 'captured',
-              amountInr: null, // Will be updated on refetch
-              createdAt: new Date().toISOString(),
-              __typename: 'UserPaymentStatusPayload',
-            },
-          },
-        });
-      }
     },
   });
 

@@ -328,6 +328,8 @@ export type AssessmentCouple = {
   payment?: Maybe<Payment>;
   paymentId: Scalars['UUID']['output'];
   /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByAssessmentResultCoupleIdAndUnlockPaymentId: AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyConnection;
+  /** Reads and enables pagination through a set of `Payment`. */
   paymentsByAssessmentSessionCoupleIdAndPaymentId: AssessmentCouplePaymentsByAssessmentSessionCoupleIdAndPaymentIdManyToManyConnection;
   status: Scalars['String']['output'];
   updatedAt: Scalars['Datetime']['output'];
@@ -407,6 +409,18 @@ export type AssessmentCoupleAssessmentTypesByAssessmentSessionCoupleIdAndAssessm
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentTypesOrderBy>>;
+};
+
+
+/** Groups two partner sessions under one payment for dyadic assessments. */
+export type AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
 };
 
 
@@ -570,6 +584,42 @@ export type AssessmentCoupleCondition = {
   partnerBSessionId?: InputMaybe<Scalars['UUID']['input']>;
   /** Checks for equality with the object’s `paymentId` field. */
   paymentId?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+/** A connection to a list of `Payment` values, with data from `AssessmentResult`. */
+export type AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyConnection = {
+  __typename?: 'AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyConnection';
+  /** A list of edges which contains the `Payment`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyEdge>;
+  /** A list of `Payment` objects. */
+  nodes: Array<Payment>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `Payment` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyEdge = {
+  __typename?: 'AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUnlockPaymentId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `Payment` at the end of the edge. */
+  node: Payment;
+};
+
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyEdgeAssessmentResultsByUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 /** A connection to a list of `Payment` values, with data from `AssessmentSession`. */
@@ -823,6 +873,8 @@ export type AssessmentInterpretationBand = {
   label: Scalars['String']['output'];
   /** Descriptive text explaining this score band, shared across all sections */
   narrative: Scalars['String']['output'];
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentId: AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyConnection;
   /** Ending score of this interpretation band (inclusive, 10-100) */
   rangeEnd: Scalars['Int']['output'];
   /** Starting score of this interpretation band (inclusive, 10-100) */
@@ -916,6 +968,18 @@ export type AssessmentInterpretationBandAssessmentTypesByAssessmentResultInterpr
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentTypesOrderBy>>;
+};
+
+
+/** Score interpretation bands for the assessment results. Narratives are shared across all sections. */
+export type AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
 };
 
 
@@ -1097,6 +1161,42 @@ export type AssessmentInterpretationBandCondition = {
   rangeStart?: InputMaybe<Scalars['Int']['input']>;
   /** Checks for equality with the object’s `sectionType` field. */
   sectionType?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** A connection to a list of `Payment` values, with data from `AssessmentResult`. */
+export type AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyConnection = {
+  __typename?: 'AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyConnection';
+  /** A list of edges which contains the `Payment`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyEdge>;
+  /** A list of `Payment` objects. */
+  nodes: Array<Payment>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `Payment` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyEdge = {
+  __typename?: 'AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUnlockPaymentId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `Payment` at the end of the edge. */
+  node: Payment;
+};
+
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyEdgeAssessmentResultsByUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 /** A connection to a list of `User` values, with data from `AssessmentResult`. */
@@ -1558,6 +1658,8 @@ export type AssessmentResult = {
   /** Reads a single `AssessmentType` that is related to this `AssessmentResult`. */
   assessmentTypeByAssessmentTypeCode?: Maybe<AssessmentType>;
   assessmentTypeCode: Scalars['String']['output'];
+  /** Reads and enables pagination through a set of `AssessmentType`. */
+  assessmentTypesByPaymentResultIdAndAssessmentTypeCode: AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyConnection;
   /**
    * Cohort comparison data with three INDEPENDENT dimensions:
    * 1. ageCohort: Same age range, regardless of gender
@@ -1593,6 +1695,8 @@ export type AssessmentResult = {
   isEmailed: Scalars['Boolean']['output'];
   /** Raw sum of this partner's domain scores (e.g. 18–72 for CRTRA). NULL for individual types. */
   partnerTotalScore?: Maybe<Scalars['Int']['output']>;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByResultId: PaymentsConnection;
   /** File path to the generated PDF report */
   pdfPath?: Maybe<Scalars['String']['output']>;
   /** Array of recommended actions based on assessment results */
@@ -1607,10 +1711,16 @@ export type AssessmentResult = {
   templateVersion?: Maybe<Scalars['String']['output']>;
   /** Total Readiness Index (TRI) - sum of all section scores (50-500) */
   totalReadinessIndex: Scalars['Int']['output'];
+  /** Reads a single `Payment` that is related to this `AssessmentResult`. */
+  unlockPayment?: Maybe<Payment>;
+  unlockPaymentId?: Maybe<Scalars['UUID']['output']>;
+  unlockedAt?: Maybe<Scalars['Datetime']['output']>;
   /** Reads a single `User` that is related to this `AssessmentResult`. */
   user?: Maybe<User>;
   /** User who completed the assessment (denormalized for faster queries) */
   userId: Scalars['UUID']['output'];
+  /** Reads and enables pagination through a set of `User`. */
+  usersByPaymentResultIdAndUserId: AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyConnection;
 };
 
 
@@ -1647,6 +1757,42 @@ export type AssessmentResultAssessmentSectionsByAssessmentSectionResultResultIdA
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentSectionsOrderBy>>;
+};
+
+
+/** Final results and analysis of completed assessments */
+export type AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentTypeCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentTypesOrderBy>>;
+};
+
+
+/** Final results and analysis of completed assessments */
+export type AssessmentResultPaymentsByResultIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
+};
+
+
+/** Final results and analysis of completed assessments */
+export type AssessmentResultUsersByPaymentResultIdAndUserIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<UserCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<UsersOrderBy>>;
 };
 
 /** A connection to a list of `AssessmentInterpretationBand` values, with data from `AssessmentSectionResult`. */
@@ -1722,6 +1868,42 @@ export type AssessmentResultAssessmentSectionsByAssessmentSectionResultResultIdA
   sectionType: Scalars['String']['output'];
 };
 
+/** A connection to a list of `AssessmentType` values, with data from `Payment`. */
+export type AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyConnection = {
+  __typename?: 'AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyConnection';
+  /** A list of edges which contains the `AssessmentType`, info from the `Payment`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyEdge>;
+  /** A list of `AssessmentType` objects. */
+  nodes: Array<AssessmentType>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentType` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentType` edge in the connection, with data from `Payment`. */
+export type AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyEdge = {
+  __typename?: 'AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyEdge';
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentType` at the end of the edge. */
+  node: AssessmentType;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByAssessmentTypeCode: PaymentsConnection;
+};
+
+
+/** A `AssessmentType` edge in the connection, with data from `Payment`. */
+export type AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyEdgePaymentsByAssessmentTypeCodeArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
+};
+
 /**
  * A condition to be used against `AssessmentResult` object types. All fields are
  * tested for equality and combined with a logical ‘and.’
@@ -1743,8 +1925,46 @@ export type AssessmentResultCondition = {
   templateVersion?: InputMaybe<Scalars['String']['input']>;
   /** Checks for equality with the object’s `totalReadinessIndex` field. */
   totalReadinessIndex?: InputMaybe<Scalars['Int']['input']>;
+  /** Checks for equality with the object’s `unlockPaymentId` field. */
+  unlockPaymentId?: InputMaybe<Scalars['UUID']['input']>;
   /** Checks for equality with the object’s `userId` field. */
   userId?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+/** A connection to a list of `User` values, with data from `Payment`. */
+export type AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyConnection = {
+  __typename?: 'AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyConnection';
+  /** A list of edges which contains the `User`, info from the `Payment`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyEdge>;
+  /** A list of `User` objects. */
+  nodes: Array<User>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `User` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `User` edge in the connection, with data from `Payment`. */
+export type AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyEdge = {
+  __typename?: 'AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyEdge';
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `User` at the end of the edge. */
+  node: User;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByUserId: PaymentsConnection;
+};
+
+
+/** A `User` edge in the connection, with data from `Payment`. */
+export type AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyEdgePaymentsByUserIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
 };
 
 /** A connection to a list of `AssessmentResult` values. */
@@ -1790,6 +2010,8 @@ export enum AssessmentResultsOrderBy {
   TemplateVersionDesc = 'TEMPLATE_VERSION_DESC',
   TotalReadinessIndexAsc = 'TOTAL_READINESS_INDEX_ASC',
   TotalReadinessIndexDesc = 'TOTAL_READINESS_INDEX_DESC',
+  UnlockPaymentIdAsc = 'UNLOCK_PAYMENT_ID_ASC',
+  UnlockPaymentIdDesc = 'UNLOCK_PAYMENT_ID_DESC',
   UserIdAsc = 'USER_ID_ASC',
   UserIdDesc = 'USER_ID_DESC'
 }
@@ -2898,6 +3120,8 @@ export type AssessmentType = {
   assessmentInterpretationBandsByAssessmentTypeCode: AssessmentInterpretationBandsConnection;
   /** Reads and enables pagination through a set of `AssessmentResult`. */
   assessmentResultsByAssessmentTypeCode: AssessmentResultsConnection;
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByPaymentAssessmentTypeCodeAndResultId: AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyConnection;
   /** Reads and enables pagination through a set of `AssessmentSection`. */
   assessmentSectionsByAssessmentTypeCode: AssessmentSectionsConnection;
   /** Reads and enables pagination through a set of `AssessmentSession`. */
@@ -2925,6 +3149,8 @@ export type AssessmentType = {
   name: Scalars['String']['output'];
   /** Reads and enables pagination through a set of `Payment`. */
   paymentsByAssessmentCoupleAssessmentTypeCodeAndPaymentId: AssessmentTypePaymentsByAssessmentCoupleAssessmentTypeCodeAndPaymentIdManyToManyConnection;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentId: AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyConnection;
   /** Reads and enables pagination through a set of `Payment`. */
   paymentsByAssessmentSessionAssessmentTypeCodeAndPaymentId: AssessmentTypePaymentsByAssessmentSessionAssessmentTypeCodeAndPaymentIdManyToManyConnection;
   /** Reads and enables pagination through a set of `Payment`. */
@@ -3027,6 +3253,18 @@ export type AssessmentTypeAssessmentResultsByAssessmentTypeCodeArgs = {
 
 
 /** Defines available assessment types (SSRI, PRAI, etc.) with scoring and pricing configuration */
+export type AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
+};
+
+
+/** Defines available assessment types (SSRI, PRAI, etc.) with scoring and pricing configuration */
 export type AssessmentTypeAssessmentSectionsByAssessmentTypeCodeArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
@@ -3100,6 +3338,18 @@ export type AssessmentTypeAssessmentTypeStageTablesByAssessmentTypeCodeArgs = {
 
 /** Defines available assessment types (SSRI, PRAI, etc.) with scoring and pricing configuration */
 export type AssessmentTypePaymentsByAssessmentCoupleAssessmentTypeCodeAndPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
+};
+
+
+/** Defines available assessment types (SSRI, PRAI, etc.) with scoring and pricing configuration */
+export type AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
   condition?: InputMaybe<PaymentCondition>;
@@ -3277,6 +3527,42 @@ export type AssessmentTypeAssessmentInterpretationBandsByAssessmentResultAssessm
   orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
+/** A connection to a list of `AssessmentResult` values, with data from `Payment`. */
+export type AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyConnection = {
+  __typename?: 'AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyConnection';
+  /** A list of edges which contains the `AssessmentResult`, info from the `Payment`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyEdge>;
+  /** A list of `AssessmentResult` objects. */
+  nodes: Array<AssessmentResult>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentResult` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentResult` edge in the connection, with data from `Payment`. */
+export type AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyEdge = {
+  __typename?: 'AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyEdge';
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentResult` at the end of the edge. */
+  node: AssessmentResult;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByResultId: PaymentsConnection;
+};
+
+
+/** A `AssessmentResult` edge in the connection, with data from `Payment`. */
+export type AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyEdgePaymentsByResultIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
+};
+
 /** A connection to a list of `AssessmentSession` values, with data from `AssessmentCouple`. */
 export type AssessmentTypeAssessmentSessionsByAssessmentCoupleAssessmentTypeCodeAndPartnerASessionIdManyToManyConnection = {
   __typename?: 'AssessmentTypeAssessmentSessionsByAssessmentCoupleAssessmentTypeCodeAndPartnerASessionIdManyToManyConnection';
@@ -3426,6 +3712,42 @@ export type AssessmentTypePaymentsByAssessmentCoupleAssessmentTypeCodeAndPayment
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentCouplesOrderBy>>;
+};
+
+/** A connection to a list of `Payment` values, with data from `AssessmentResult`. */
+export type AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyConnection = {
+  __typename?: 'AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyConnection';
+  /** A list of edges which contains the `Payment`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyEdge>;
+  /** A list of `Payment` objects. */
+  nodes: Array<Payment>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `Payment` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyEdge = {
+  __typename?: 'AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUnlockPaymentId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `Payment` at the end of the edge. */
+  node: Payment;
+};
+
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyEdgeAssessmentResultsByUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 /** A connection to a list of `Payment` values, with data from `AssessmentSession`. */
@@ -3858,6 +4180,8 @@ export type CompleteAssessmentPayload = {
   message?: Maybe<Scalars['String']['output']>;
   pdfPath?: Maybe<Scalars['String']['output']>;
   result?: Maybe<AssessmentResult>;
+  /** Set whenever completion succeeds. The result field is null while it is locked. */
+  resultId?: Maybe<Scalars['UUID']['output']>;
   success: Scalars['Boolean']['output'];
   waitingForPartner?: Maybe<Scalars['Boolean']['output']>;
 };
@@ -4176,6 +4500,8 @@ export type CreatePaymentOrderInput = {
   assessmentType?: InputMaybe<Scalars['String']['input']>;
   clientInfo?: InputMaybe<Scalars['String']['input']>;
   couponCode?: InputMaybe<Scalars['String']['input']>;
+  /** The locked result being bought. Required unless the assessment type is for couples. */
+  resultId?: InputMaybe<Scalars['UUID']['input']>;
 };
 
 export type CreatePaymentOrderPayload = {
@@ -5322,7 +5648,13 @@ export type Payment = {
   /** Reads and enables pagination through a set of `AssessmentCouple`. */
   assessmentCouples: AssessmentCouplesConnection;
   /** Reads and enables pagination through a set of `AssessmentCouple`. */
+  assessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleId: PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyConnection;
+  /** Reads and enables pagination through a set of `AssessmentCouple`. */
   assessmentCouplesByAssessmentSessionPaymentIdAndCoupleId: PaymentAssessmentCouplesByAssessmentSessionPaymentIdAndCoupleIdManyToManyConnection;
+  /** Reads and enables pagination through a set of `AssessmentInterpretationBand`. */
+  assessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandId: PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyConnection;
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUnlockPaymentId: AssessmentResultsConnection;
   /** Reads and enables pagination through a set of `AssessmentSession`. */
   assessmentSessions: AssessmentSessionsConnection;
   /** Reads and enables pagination through a set of `AssessmentSession`. */
@@ -5334,6 +5666,8 @@ export type Payment = {
   assessmentTypeCode: Scalars['String']['output'];
   /** Reads and enables pagination through a set of `AssessmentType`. */
   assessmentTypesByAssessmentCouplePaymentIdAndAssessmentTypeCode: PaymentAssessmentTypesByAssessmentCouplePaymentIdAndAssessmentTypeCodeManyToManyConnection;
+  /** Reads and enables pagination through a set of `AssessmentType`. */
+  assessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCode: PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyConnection;
   /** Reads and enables pagination through a set of `AssessmentType`. */
   assessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeCode: PaymentAssessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeCodeManyToManyConnection;
   /** Reference to coupon used for this payment, if any. */
@@ -5353,11 +5687,16 @@ export type Payment = {
   razorpayOrderId?: Maybe<Scalars['String']['output']>;
   razorpayPaymentId?: Maybe<Scalars['String']['output']>;
   razorpaySignature?: Maybe<Scalars['String']['output']>;
+  /** Reads a single `AssessmentResult` that is related to this `Payment`. */
+  result?: Maybe<AssessmentResult>;
+  resultId?: Maybe<Scalars['UUID']['output']>;
   status: PaymentStatus;
   updatedAt: Scalars['Datetime']['output'];
   /** Reads a single `User` that is related to this `Payment`. */
   user?: Maybe<User>;
   userId: Scalars['UUID']['output'];
+  /** Reads and enables pagination through a set of `User`. */
+  usersByAssessmentResultUnlockPaymentIdAndUserId: PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyConnection;
   /** Reads and enables pagination through a set of `User`. */
   usersByAssessmentSessionPaymentIdAndUserId: PaymentUsersByAssessmentSessionPaymentIdAndUserIdManyToManyConnection;
 };
@@ -5365,6 +5704,18 @@ export type Payment = {
 
 /** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
 export type PaymentAssessmentCouplesArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentCoupleCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentCouplesOrderBy>>;
+};
+
+
+/** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
+export type PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
   condition?: InputMaybe<AssessmentCoupleCondition>;
@@ -5384,6 +5735,30 @@ export type PaymentAssessmentCouplesByAssessmentSessionPaymentIdAndCoupleIdArgs 
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentCouplesOrderBy>>;
+};
+
+
+/** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
+export type PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentInterpretationBandCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentInterpretationBandsOrderBy>>;
+};
+
+
+/** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
+export type PaymentAssessmentResultsByUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 
@@ -5436,6 +5811,18 @@ export type PaymentAssessmentTypesByAssessmentCouplePaymentIdAndAssessmentTypeCo
 
 
 /** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
+export type PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentTypeCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentTypesOrderBy>>;
+};
+
+
+/** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
 export type PaymentAssessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeCodeArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
@@ -5448,6 +5835,18 @@ export type PaymentAssessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeC
 
 
 /** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
+export type PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<UserCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<UsersOrderBy>>;
+};
+
+
+/** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
 export type PaymentUsersByAssessmentSessionPaymentIdAndUserIdArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
@@ -5456,6 +5855,42 @@ export type PaymentUsersByAssessmentSessionPaymentIdAndUserIdArgs = {
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<UsersOrderBy>>;
+};
+
+/** A connection to a list of `AssessmentCouple` values, with data from `AssessmentResult`. */
+export type PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyConnection = {
+  __typename?: 'PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyConnection';
+  /** A list of edges which contains the `AssessmentCouple`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyEdge>;
+  /** A list of `AssessmentCouple` objects. */
+  nodes: Array<AssessmentCouple>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentCouple` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentCouple` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyEdge = {
+  __typename?: 'PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByCoupleId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentCouple` at the end of the edge. */
+  node: AssessmentCouple;
+};
+
+
+/** A `AssessmentCouple` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyEdgeAssessmentResultsByCoupleIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 /** A connection to a list of `AssessmentCouple` values, with data from `AssessmentSession`. */
@@ -5492,6 +5927,42 @@ export type PaymentAssessmentCouplesByAssessmentSessionPaymentIdAndCoupleIdManyT
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentSessionsOrderBy>>;
+};
+
+/** A connection to a list of `AssessmentInterpretationBand` values, with data from `AssessmentResult`. */
+export type PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyConnection = {
+  __typename?: 'PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyConnection';
+  /** A list of edges which contains the `AssessmentInterpretationBand`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyEdge>;
+  /** A list of `AssessmentInterpretationBand` objects. */
+  nodes: Array<AssessmentInterpretationBand>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentInterpretationBand` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentInterpretationBand` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyEdge = {
+  __typename?: 'PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByInterpretationBandId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentInterpretationBand` at the end of the edge. */
+  node: AssessmentInterpretationBand;
+};
+
+
+/** A `AssessmentInterpretationBand` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyEdgeAssessmentResultsByInterpretationBandIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 /** A connection to a list of `AssessmentSession` values, with data from `AssessmentCouple`. */
@@ -5602,6 +6073,42 @@ export type PaymentAssessmentTypesByAssessmentCouplePaymentIdAndAssessmentTypeCo
   orderBy?: InputMaybe<Array<AssessmentCouplesOrderBy>>;
 };
 
+/** A connection to a list of `AssessmentType` values, with data from `AssessmentResult`. */
+export type PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyConnection = {
+  __typename?: 'PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyConnection';
+  /** A list of edges which contains the `AssessmentType`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyEdge>;
+  /** A list of `AssessmentType` objects. */
+  nodes: Array<AssessmentType>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentType` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentType` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyEdge = {
+  __typename?: 'PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByAssessmentTypeCode: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentType` at the end of the edge. */
+  node: AssessmentType;
+};
+
+
+/** A `AssessmentType` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyEdgeAssessmentResultsByAssessmentTypeCodeArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
+};
+
 /** A connection to a list of `AssessmentType` values, with data from `AssessmentSession`. */
 export type PaymentAssessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeCodeManyToManyConnection = {
   __typename?: 'PaymentAssessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeCodeManyToManyConnection';
@@ -5650,6 +6157,8 @@ export type PaymentCondition = {
   razorpayOrderId?: InputMaybe<Scalars['String']['input']>;
   /** Checks for equality with the object’s `razorpayPaymentId` field. */
   razorpayPaymentId?: InputMaybe<Scalars['String']['input']>;
+  /** Checks for equality with the object’s `resultId` field. */
+  resultId?: InputMaybe<Scalars['UUID']['input']>;
   /** Checks for equality with the object’s `status` field. */
   status?: InputMaybe<PaymentStatus>;
   /** Checks for equality with the object’s `userId` field. */
@@ -5672,6 +6181,42 @@ export enum PaymentStatus {
   Failed = 'FAILED',
   Refunded = 'REFUNDED'
 }
+
+/** A connection to a list of `User` values, with data from `AssessmentResult`. */
+export type PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyConnection = {
+  __typename?: 'PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyConnection';
+  /** A list of edges which contains the `User`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyEdge>;
+  /** A list of `User` objects. */
+  nodes: Array<User>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `User` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `User` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyEdge = {
+  __typename?: 'PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUserId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `User` at the end of the edge. */
+  node: User;
+};
+
+
+/** A `User` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyEdgeAssessmentResultsByUserIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
+};
 
 /** A connection to a list of `User` values, with data from `AssessmentSession`. */
 export type PaymentUsersByAssessmentSessionPaymentIdAndUserIdManyToManyConnection = {
@@ -5746,6 +6291,8 @@ export enum PaymentsOrderBy {
   RazorpayOrderIdDesc = 'RAZORPAY_ORDER_ID_DESC',
   RazorpayPaymentIdAsc = 'RAZORPAY_PAYMENT_ID_ASC',
   RazorpayPaymentIdDesc = 'RAZORPAY_PAYMENT_ID_DESC',
+  ResultIdAsc = 'RESULT_ID_ASC',
+  ResultIdDesc = 'RESULT_ID_DESC',
   StatusAsc = 'STATUS_ASC',
   StatusDesc = 'STATUS_DESC',
   UserIdAsc = 'USER_ID_ASC',
@@ -5941,8 +6488,6 @@ export type Query = {
    * Internal users always get hasPurchased: true.
    */
   currentUserWorkbookStatus?: Maybe<UserWorkbookStatusPayload>;
-  /** Returns three INDEPENDENT cohort comparisons: age-based (age range, any gender), gender-based (same gender, any age), and overall (all users). Each cohort is calculated separately and returns null only if that specific cohort has < 5 users. Excludes current user from all calculations. */
-  getCohortComparisonForResult?: Maybe<Scalars['JSON']['output']>;
   /**
    * Get the full results for a completed couples assessment.
    * Both partners must have completed before results are available.
@@ -5982,6 +6527,8 @@ export type Query = {
   reminderEmail?: Maybe<ReminderEmail>;
   /** Reads and enables pagination through a set of `ReminderEmail`. */
   reminderEmails?: Maybe<ReminderEmailsConnection>;
+  /** The result page for the signed-in owner of a result, or for an admin. */
+  resultReport: ResultReport;
   /**
    * Get score distribution across ranges (admin only)
    * Returns count and percentage for each score range: 0-20, 21-40, 41-60, 61-80, 81-100
@@ -6506,12 +7053,6 @@ export type QueryCurrentUserPaymentStatusArgs = {
 
 
 /** The root query type which gives access points into the data universe. */
-export type QueryGetCohortComparisonForResultArgs = {
-  pResultId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
 export type QueryGetCoupleResultsArgs = {
   coupleId: Scalars['UUID']['input'];
 };
@@ -6609,6 +7150,12 @@ export type QueryReminderEmailsArgs = {
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<ReminderEmailsOrderBy>>;
+};
+
+
+/** The root query type which gives access points into the data universe. */
+export type QueryResultReportArgs = {
+  resultId: Scalars['UUID']['input'];
 };
 
 
@@ -6892,6 +7439,29 @@ export enum ReminderType {
   WorkbookNoTest = 'WORKBOOK_NO_TEST'
 }
 
+export type ReportAreaName = {
+  __typename?: 'ReportAreaName';
+  color: Scalars['String']['output'];
+  displayOrder: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  sectionType: Scalars['String']['output'];
+};
+
+export type ReportSection = {
+  __typename?: 'ReportSection';
+  average?: Maybe<Scalars['Int']['output']>;
+  color: Scalars['String']['output'];
+  displayOrder: Scalars['Int']['output'];
+  gapSentence?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  maxScore: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  narrative?: Maybe<Scalars['String']['output']>;
+  score: Scalars['Int']['output'];
+  sectionType: Scalars['String']['output'];
+  subtitle?: Maybe<Scalars['String']['output']>;
+};
+
 export type ResendReportInput = {
   resultId: Scalars['UUID']['input'];
 };
@@ -6925,6 +7495,37 @@ export type ResetPasswordPayload = {
   /** Our root query field type. Allows us to run any query from our mutation payload. */
   query?: Maybe<Query>;
   success?: Maybe<Scalars['Boolean']['output']>;
+};
+
+export type ResultReport = {
+  __typename?: 'ResultReport';
+  areas: Array<ReportAreaName>;
+  areasSummary: Scalars['String']['output'];
+  assessmentTypeCode: Scalars['String']['output'];
+  assessmentTypeName: Scalars['String']['output'];
+  compareTeaser: Scalars['String']['output'];
+  completedAt: Scalars['String']['output'];
+  /** Null while the result is locked. */
+  full?: Maybe<ResultReportFull>;
+  isUnlocked: Scalars['Boolean']['output'];
+  maxScore: Scalars['Int']['output'];
+  previewParagraphs: Array<Scalars['String']['output']>;
+  priceAmount: Scalars['Int']['output'];
+  resultId: Scalars['UUID']['output'];
+  stageLabel?: Maybe<Scalars['String']['output']>;
+  totalScore: Scalars['Int']['output'];
+  userFirstName: Scalars['String']['output'];
+};
+
+export type ResultReportFull = {
+  __typename?: 'ResultReportFull';
+  actions: Array<Scalars['String']['output']>;
+  cohortLabel?: Maybe<Scalars['String']['output']>;
+  compareSummary?: Maybe<Scalars['String']['output']>;
+  keyMindset?: Maybe<Scalars['String']['output']>;
+  paragraphs: Array<Scalars['String']['output']>;
+  sections: Array<ReportSection>;
+  standingSentence: Scalars['String']['output'];
 };
 
 export type RevokeAdminAccessInput = {
@@ -7518,6 +8119,8 @@ export type User = {
   assessmentInterpretationBandsByAssessmentResultUserIdAndInterpretationBandId: UserAssessmentInterpretationBandsByAssessmentResultUserIdAndInterpretationBandIdManyToManyConnection;
   /** Reads and enables pagination through a set of `AssessmentResult`. */
   assessmentResults: AssessmentResultsConnection;
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByPaymentUserIdAndResultId: UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyConnection;
   /** Reads and enables pagination through a set of `AssessmentSession`. */
   assessmentSessions: AssessmentSessionsConnection;
   /** Reads and enables pagination through a set of `AssessmentType`. */
@@ -7538,6 +8141,8 @@ export type User = {
   name?: Maybe<Scalars['String']['output']>;
   /** Reads and enables pagination through a set of `Payment`. */
   payments: PaymentsConnection;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByAssessmentResultUserIdAndUnlockPaymentId: UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyConnection;
   /** Reads and enables pagination through a set of `Payment`. */
   paymentsByAssessmentSessionUserIdAndPaymentId: UserPaymentsByAssessmentSessionUserIdAndPaymentIdManyToManyConnection;
   /** User phone number. Optional field that can be added by user after registration. */
@@ -7595,6 +8200,17 @@ export type UserAssessmentResultsArgs = {
 };
 
 
+export type UserAssessmentResultsByPaymentUserIdAndResultIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
+};
+
+
 export type UserAssessmentSessionsArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
@@ -7640,6 +8256,17 @@ export type UserAssessmentTypesByPaymentUserIdAndAssessmentTypeCodeArgs = {
 
 
 export type UserPaymentsArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
+};
+
+
+export type UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
   condition?: InputMaybe<PaymentCondition>;
@@ -7806,6 +8433,42 @@ export type UserAssessmentInterpretationBandsByAssessmentResultUserIdAndInterpre
   orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
+/** A connection to a list of `AssessmentResult` values, with data from `Payment`. */
+export type UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyConnection = {
+  __typename?: 'UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyConnection';
+  /** A list of edges which contains the `AssessmentResult`, info from the `Payment`, and the cursor to aid in pagination. */
+  edges: Array<UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyEdge>;
+  /** A list of `AssessmentResult` objects. */
+  nodes: Array<AssessmentResult>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentResult` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentResult` edge in the connection, with data from `Payment`. */
+export type UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyEdge = {
+  __typename?: 'UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyEdge';
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentResult` at the end of the edge. */
+  node: AssessmentResult;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByResultId: PaymentsConnection;
+};
+
+
+/** A `AssessmentResult` edge in the connection, with data from `Payment`. */
+export type UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyEdgePaymentsByResultIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
+};
+
 /** A connection to a list of `AssessmentType` values, with data from `AssessmentResult`. */
 export type UserAssessmentTypesByAssessmentResultUserIdAndAssessmentTypeCodeManyToManyConnection = {
   __typename?: 'UserAssessmentTypesByAssessmentResultUserIdAndAssessmentTypeCodeManyToManyConnection';
@@ -7956,6 +8619,42 @@ export type UserPaymentStatusPayload = {
   status?: Maybe<Scalars['String']['output']>;
 };
 
+/** A connection to a list of `Payment` values, with data from `AssessmentResult`. */
+export type UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyConnection = {
+  __typename?: 'UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyConnection';
+  /** A list of edges which contains the `Payment`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyEdge>;
+  /** A list of `Payment` objects. */
+  nodes: Array<Payment>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `Payment` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyEdge = {
+  __typename?: 'UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUnlockPaymentId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `Payment` at the end of the edge. */
+  node: Payment;
+};
+
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyEdgeAssessmentResultsByUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
+};
+
 /** A connection to a list of `Payment` values, with data from `AssessmentSession`. */
 export type UserPaymentsByAssessmentSessionUserIdAndPaymentIdManyToManyConnection = {
   __typename?: 'UserPaymentsByAssessmentSessionUserIdAndPaymentIdManyToManyConnection';
@@ -8051,6 +8750,7 @@ export type UsersWithoutAssessmentPayload = {
 };
 
 export type ValidateCouponInput = {
+  assessmentType?: InputMaybe<Scalars['String']['input']>;
   code: Scalars['String']['input'];
 };
 

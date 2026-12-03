@@ -6,12 +6,11 @@ import {
   DimensionsSection,
   FeaturesBento,
   HeroSection,
-  PricingSection,
 } from '@/components/assessment/pre-assessment';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import { usePayment, usePaymentStatus } from '@/modules/payment/hooks';
+import { usePaymentStatus } from '@/modules/payment/hooks';
 import { useUserStore } from '@/stores';
 import { CheckCircle2, FileText, Info, Trash2, TrendingUp } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -51,7 +50,6 @@ export function AssessmentStatus() {
   } = useCurrentSession();
 
   const { startAssessment, loading: starting } = useStartAssessment();
-  const { initiatePayment, isProcessing: paymentProcessing } = usePayment();
   const { deleteMyAssessment, loading: deleting } = useDeleteMyAssessment();
 
   const {
@@ -84,7 +82,7 @@ export function AssessmentStatus() {
   }, [completedAt]);
 
   const isInProgress = useMemo(() => hasActiveSession, [hasActiveSession]);
-  const isProcessing = useMemo(() => paymentProcessing || starting, [paymentProcessing, starting]);
+  const isProcessing = starting;
 
   useEffect(() => {
     refetchPaymentStatus();
@@ -127,96 +125,6 @@ export function AssessmentStatus() {
       });
     },
     [currentSession?.id, isInternal, refetchAssessmentStatus, refetchCurrentSession, router]
-  );
-
-  const handleStartAssessmentWithPayment = useCallback(
-    async (newPaymentId: string) => {
-      try {
-        const result = await startAssessment(newPaymentId);
-
-        if (result.session?.id) {
-          posthog.capture('assessment_started', {
-            session_id: result.session.id,
-            payment_id: newPaymentId,
-          });
-          await Promise.all([refetchAssessmentStatus(), refetchCurrentSession()]);
-          router.push(`/assessment/${result.session.id}`);
-        } else {
-          toast.error('Unable to start assessment. Please try again.');
-        }
-      } catch (error) {
-        await handleStartAssessmentError(error);
-      }
-    },
-    [
-      startAssessment,
-      refetchAssessmentStatus,
-      refetchCurrentSession,
-      router,
-      handleStartAssessmentError,
-    ]
-  );
-
-  const handlePaymentAndStart = useCallback(
-    async (couponCode?: string) => {
-      try {
-        await initiatePayment(
-          async (newPaymentId) => {
-            if (newPaymentId) {
-              // Regular paid flow - payment verified with Razorpay
-              await refetchPaymentStatus();
-              toast.success('Payment successful! Starting your assessment...');
-              await handleStartAssessmentWithPayment(newPaymentId);
-            } else {
-              // Free coupon flow (100% discount) - backend auto-created payment
-              // Success toast already shown by payment hook
-              // Need to refetch to get the auto-created payment ID
-              const { data: paymentData } = await refetchPaymentStatus();
-              const autoCreatedPaymentId = paymentData?.currentUserPaymentStatus?.paymentId;
-
-              if (autoCreatedPaymentId) {
-                // Start assessment with the auto-created payment ID
-                try {
-                  const result = await startAssessment(autoCreatedPaymentId);
-
-                  if (result.session?.id) {
-                    posthog.capture('assessment_started', {
-                      session_id: result.session.id,
-                      free_coupon: true,
-                      payment_id: autoCreatedPaymentId,
-                    });
-                    await Promise.all([refetchAssessmentStatus(), refetchCurrentSession()]);
-                    router.push(`/assessment/${result.session.id}`);
-                  } else {
-                    toast.error('Unable to start assessment. Please try again.');
-                  }
-                } catch (error) {
-                  await handleStartAssessmentError(error);
-                }
-              } else {
-                toast.error('Payment not found. Please contact support.');
-              }
-            }
-          },
-          () => {
-            toast.error('Payment failed. Please try again.');
-          },
-          couponCode
-        );
-      } catch {
-        toast.error('Payment failed. Please try again.');
-      }
-    },
-    [
-      initiatePayment,
-      refetchPaymentStatus,
-      handleStartAssessmentWithPayment,
-      startAssessment,
-      refetchAssessmentStatus,
-      refetchCurrentSession,
-      router,
-      handleStartAssessmentError,
-    ]
   );
 
   const handleHeroButtonClick = useCallback(async () => {
@@ -278,13 +186,6 @@ export function AssessmentStatus() {
     router,
     handleStartAssessmentError,
   ]);
-
-  const handlePricingSectionClick = useCallback(
-    async (couponCode?: string) => {
-      handlePaymentAndStart(couponCode);
-    },
-    [handlePaymentAndStart]
-  );
 
   const handleResumeAssessment = useCallback(() => {
     if (currentSession?.id) {
@@ -473,13 +374,7 @@ export function AssessmentStatus() {
               </AlertDescription>
             </Alert>
           </section>
-        ) : (
-          !hasPaid && (
-            <div id="pricing-section">
-              <PricingSection onCtaClick={handlePricingSectionClick} isLoading={isProcessing} />
-            </div>
-          )
-        )}
+        ) : null}
 
         {isInProgress && (
           <CtaSection
