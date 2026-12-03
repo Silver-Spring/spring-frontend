@@ -22,17 +22,11 @@ export const useStartAssessment = () => {
     },
   });
 
-  const startAssessment = async (
-    paymentId?: string | null,
-    assessmentType: AssessmentTypeCode = DEFAULT_ASSESSMENT_TYPE
-  ) => {
+  const startAssessment = async (assessmentType: AssessmentTypeCode = DEFAULT_ASSESSMENT_TYPE) => {
     try {
       const result = await startAssessmentMutation({
         variables: {
-          input: {
-            paymentId: paymentId || null,
-            assessmentType,
-          },
+          input: { assessmentType },
         },
       });
 

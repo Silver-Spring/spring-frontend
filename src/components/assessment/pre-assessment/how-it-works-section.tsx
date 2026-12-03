@@ -14,9 +14,9 @@ const steps: Step[] = [
   },
   {
     icon: FileBarChart,
-    title: 'Receive Your Report',
+    title: 'See Your Result',
     description:
-      'Get a personalized readiness score, dimension breakdown, and downloadable PDF report.',
+      'Your readiness score and stage are free. The detailed report and downloadable PDF are an optional paid unlock.',
   },
   {
     icon: Rocket,

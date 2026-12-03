@@ -54,7 +54,7 @@ export function CtaSection({
             {isLoading ? (
               <>
                 <Spinner className="size-4" />
-                Processing...
+                Starting Assessment...
               </>
             ) : (
               <>

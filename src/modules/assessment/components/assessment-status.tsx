@@ -10,7 +10,6 @@ import {
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import { usePaymentStatus } from '@/modules/payment/hooks';
 import { useUserStore } from '@/stores';
 import { CheckCircle2, FileText, Info, Trash2, TrendingUp } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -52,13 +51,6 @@ export function AssessmentStatus() {
   const { startAssessment, loading: starting } = useStartAssessment();
   const { deleteMyAssessment, loading: deleting } = useDeleteMyAssessment();
 
-  const {
-    hasPaid,
-    paymentId,
-    loading: paymentLoading,
-    refetch: refetchPaymentStatus,
-  } = usePaymentStatus();
-
   const assessmentTypeInfo = useMemo(
     () =>
       availableAssessments.find(
@@ -68,8 +60,8 @@ export function AssessmentStatus() {
   );
 
   const isLoading = useMemo(
-    () => statusLoading || sessionLoading || paymentLoading,
-    [statusLoading, sessionLoading, paymentLoading]
+    () => statusLoading || sessionLoading,
+    [statusLoading, sessionLoading]
   );
 
   const formattedCompletedDate = useMemo(() => {
@@ -85,7 +77,6 @@ export function AssessmentStatus() {
   const isProcessing = starting;
 
   useEffect(() => {
-    refetchPaymentStatus();
     refetchAssessmentStatus();
     refetchCurrentSession();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -128,58 +119,24 @@ export function AssessmentStatus() {
   );
 
   const handleHeroButtonClick = useCallback(async () => {
-    if (isInternal) {
-      // Internal users can start directly
-      try {
-        const result = await startAssessment(null);
+    try {
+      const result = await startAssessment();
 
-        if (result.session?.id) {
-          posthog.capture('assessment_started', {
-            session_id: result.session.id,
-            is_internal: true,
-          });
-          await Promise.all([refetchAssessmentStatus(), refetchCurrentSession()]);
-          router.push(`/assessment/${result.session.id}`);
-        } else {
-          toast.error('Unable to start assessment. Please try again.');
-        }
-      } catch (error) {
-        await handleStartAssessmentError(error);
+      if (result.session?.id) {
+        posthog.capture('assessment_started', {
+          session_id: result.session.id,
+          is_internal: isInternal,
+        });
+        await Promise.all([refetchAssessmentStatus(), refetchCurrentSession()]);
+        router.push(`/assessment/${result.session.id}`);
+      } else {
+        toast.error('Unable to start assessment. Please try again.');
       }
-    } else if (hasPaid) {
-      // User has already paid, start assessment
-      try {
-        if (!paymentId) {
-          toast.error('Please complete payment first');
-          return;
-        }
-
-        const result = await startAssessment(paymentId);
-
-        if (result.session?.id) {
-          posthog.capture('assessment_started', {
-            session_id: result.session.id,
-            payment_id: paymentId,
-          });
-          await Promise.all([refetchAssessmentStatus(), refetchCurrentSession()]);
-          router.push(`/assessment/${result.session.id}`);
-        } else {
-          toast.error('Unable to start assessment. Please try again.');
-        }
-      } catch (error) {
-        await handleStartAssessmentError(error);
-      }
-    } else {
-      // Scroll to pricing section for payment
-      const pricingSection = document.getElementById('pricing-section');
-      if (pricingSection) {
-        pricingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+    } catch (error) {
+      await handleStartAssessmentError(error);
     }
   }, [
     isInternal,
-    hasPaid,
-    paymentId,
     startAssessment,
     refetchAssessmentStatus,
     refetchCurrentSession,
@@ -249,7 +206,7 @@ export function AssessmentStatus() {
             Assessment Complete!
           </h1>
           <p className="mx-auto max-w-2xl text-pretty text-muted-foreground">
-            Congratulations on completing your retirement readiness assessment. Your results are
+            Congratulations on completing your retirement readiness assessment. Your result is
             ready to view.
           </p>
         </div>
@@ -288,8 +245,8 @@ export function AssessmentStatus() {
               <h3 className="font-semibold">Your Results Are Ready</h3>
             </div>
             <p className="mb-6 text-sm text-muted-foreground">
-              View your detailed report to understand your strengths, areas for growth, and
-              personalized recommendations to enhance your retirement readiness.
+              See your score and stage, and open your detailed report on your strengths, areas for
+              growth and recommendations.
             </p>
             <Button
               size="lg"
@@ -369,8 +326,8 @@ export function AssessmentStatus() {
                 Silver Spring Internal User
               </AlertTitle>
               <AlertDescription className="mt-2 text-foreground/80">
-                You can start the assessment without payment. You can also delete and retake the
-                test multiple times.
+                Your reports are unlocked automatically. You can also delete and retake the test
+                multiple times.
               </AlertDescription>
             </Alert>
           </section>
