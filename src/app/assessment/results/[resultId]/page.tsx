@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 import { use, Suspense } from 'react';
 import { Spinner } from '@/components/ui/spinner';
 import { ProtectedLayout } from '@/components/layouts';
-import { AssessmentResultsPage } from '@/modules/assessment/components';
+import { ReportPage } from '@/modules/assessment/components';
 
 interface PageProps {
   params: Promise<{
@@ -16,7 +16,7 @@ interface PageProps {
 
 const AssessmentResultsPageWrapper = ({ params }: PageProps) => {
   const resolvedParams = use(params);
-  return <AssessmentResultsPage resultId={resolvedParams.resultId} />;
+  return <ReportPage resultId={resolvedParams.resultId} />;
 };
 
 export default function AssessmentResults({ params }: PageProps) {
