@@ -4,9 +4,9 @@ export { CurrentSessionDoc } from './current-session.graphql';
 export { SessionQuestionsDoc } from './session-questions.graphql';
 export { AssessmentQuestionsDoc } from './assessment-questions.graphql';
 export { AssessmentProgressDoc } from './assessment-progress.graphql';
-export { GetAssessmentResultDoc } from './assessment-results.graphql';
 export { ResendReportDoc } from './resend-report.graphql';
 export { AssessmentStatusDoc } from './assessment-status.graphql';
+export { ResultReportDoc } from './result-report.graphql';
 
 // Single-question operations
 export { GetSessionQuestionDoc } from './get-session-question.graphql';

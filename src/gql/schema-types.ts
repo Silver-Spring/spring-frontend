@@ -8,7 +8,6 @@ export type Scalars = {
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
   BigFloat: { input: string; output: string; }
-  BigInt: { input: string; output: string; }
   Cursor: { input: string; output: string; }
   Date: { input: string; output: string; }
   Datetime: { input: string; output: string; }
@@ -329,6 +328,8 @@ export type AssessmentCouple = {
   payment?: Maybe<Payment>;
   paymentId: Scalars['UUID']['output'];
   /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByAssessmentResultCoupleIdAndUnlockPaymentId: AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyConnection;
+  /** Reads and enables pagination through a set of `Payment`. */
   paymentsByAssessmentSessionCoupleIdAndPaymentId: AssessmentCouplePaymentsByAssessmentSessionCoupleIdAndPaymentIdManyToManyConnection;
   status: Scalars['String']['output'];
   updatedAt: Scalars['Datetime']['output'];
@@ -408,6 +409,18 @@ export type AssessmentCoupleAssessmentTypesByAssessmentSessionCoupleIdAndAssessm
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentTypesOrderBy>>;
+};
+
+
+/** Groups two partner sessions under one payment for dyadic assessments. */
+export type AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
 };
 
 
@@ -571,6 +584,42 @@ export type AssessmentCoupleCondition = {
   partnerBSessionId?: InputMaybe<Scalars['UUID']['input']>;
   /** Checks for equality with the object’s `paymentId` field. */
   paymentId?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+/** A connection to a list of `Payment` values, with data from `AssessmentResult`. */
+export type AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyConnection = {
+  __typename?: 'AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyConnection';
+  /** A list of edges which contains the `Payment`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyEdge>;
+  /** A list of `Payment` objects. */
+  nodes: Array<Payment>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `Payment` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyEdge = {
+  __typename?: 'AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUnlockPaymentId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `Payment` at the end of the edge. */
+  node: Payment;
+};
+
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentCouplePaymentsByAssessmentResultCoupleIdAndUnlockPaymentIdManyToManyEdgeAssessmentResultsByUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 /** A connection to a list of `Payment` values, with data from `AssessmentSession`. */
@@ -824,6 +873,8 @@ export type AssessmentInterpretationBand = {
   label: Scalars['String']['output'];
   /** Descriptive text explaining this score band, shared across all sections */
   narrative: Scalars['String']['output'];
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentId: AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyConnection;
   /** Ending score of this interpretation band (inclusive, 10-100) */
   rangeEnd: Scalars['Int']['output'];
   /** Starting score of this interpretation band (inclusive, 10-100) */
@@ -917,6 +968,18 @@ export type AssessmentInterpretationBandAssessmentTypesByAssessmentResultInterpr
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentTypesOrderBy>>;
+};
+
+
+/** Score interpretation bands for the assessment results. Narratives are shared across all sections. */
+export type AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
 };
 
 
@@ -1098,6 +1161,42 @@ export type AssessmentInterpretationBandCondition = {
   rangeStart?: InputMaybe<Scalars['Int']['input']>;
   /** Checks for equality with the object’s `sectionType` field. */
   sectionType?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** A connection to a list of `Payment` values, with data from `AssessmentResult`. */
+export type AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyConnection = {
+  __typename?: 'AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyConnection';
+  /** A list of edges which contains the `Payment`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyEdge>;
+  /** A list of `Payment` objects. */
+  nodes: Array<Payment>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `Payment` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyEdge = {
+  __typename?: 'AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUnlockPaymentId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `Payment` at the end of the edge. */
+  node: Payment;
+};
+
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentInterpretationBandPaymentsByAssessmentResultInterpretationBandIdAndUnlockPaymentIdManyToManyEdgeAssessmentResultsByUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 /** A connection to a list of `User` values, with data from `AssessmentResult`. */
@@ -1559,6 +1658,8 @@ export type AssessmentResult = {
   /** Reads a single `AssessmentType` that is related to this `AssessmentResult`. */
   assessmentTypeByAssessmentTypeCode?: Maybe<AssessmentType>;
   assessmentTypeCode: Scalars['String']['output'];
+  /** Reads and enables pagination through a set of `AssessmentType`. */
+  assessmentTypesByPaymentResultIdAndAssessmentTypeCode: AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyConnection;
   /**
    * Cohort comparison data with three INDEPENDENT dimensions:
    * 1. ageCohort: Same age range, regardless of gender
@@ -1594,6 +1695,8 @@ export type AssessmentResult = {
   isEmailed: Scalars['Boolean']['output'];
   /** Raw sum of this partner's domain scores (e.g. 18–72 for CRTRA). NULL for individual types. */
   partnerTotalScore?: Maybe<Scalars['Int']['output']>;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByResultId: PaymentsConnection;
   /** File path to the generated PDF report */
   pdfPath?: Maybe<Scalars['String']['output']>;
   /** Array of recommended actions based on assessment results */
@@ -1608,10 +1711,16 @@ export type AssessmentResult = {
   templateVersion?: Maybe<Scalars['String']['output']>;
   /** Total Readiness Index (TRI) - sum of all section scores (50-500) */
   totalReadinessIndex: Scalars['Int']['output'];
+  /** Reads a single `Payment` that is related to this `AssessmentResult`. */
+  unlockPayment?: Maybe<Payment>;
+  unlockPaymentId?: Maybe<Scalars['UUID']['output']>;
+  unlockedAt?: Maybe<Scalars['Datetime']['output']>;
   /** Reads a single `User` that is related to this `AssessmentResult`. */
   user?: Maybe<User>;
   /** User who completed the assessment (denormalized for faster queries) */
   userId: Scalars['UUID']['output'];
+  /** Reads and enables pagination through a set of `User`. */
+  usersByPaymentResultIdAndUserId: AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyConnection;
 };
 
 
@@ -1648,6 +1757,42 @@ export type AssessmentResultAssessmentSectionsByAssessmentSectionResultResultIdA
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentSectionsOrderBy>>;
+};
+
+
+/** Final results and analysis of completed assessments */
+export type AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentTypeCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentTypesOrderBy>>;
+};
+
+
+/** Final results and analysis of completed assessments */
+export type AssessmentResultPaymentsByResultIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
+};
+
+
+/** Final results and analysis of completed assessments */
+export type AssessmentResultUsersByPaymentResultIdAndUserIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<UserCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<UsersOrderBy>>;
 };
 
 /** A connection to a list of `AssessmentInterpretationBand` values, with data from `AssessmentSectionResult`. */
@@ -1723,6 +1868,42 @@ export type AssessmentResultAssessmentSectionsByAssessmentSectionResultResultIdA
   sectionType: Scalars['String']['output'];
 };
 
+/** A connection to a list of `AssessmentType` values, with data from `Payment`. */
+export type AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyConnection = {
+  __typename?: 'AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyConnection';
+  /** A list of edges which contains the `AssessmentType`, info from the `Payment`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyEdge>;
+  /** A list of `AssessmentType` objects. */
+  nodes: Array<AssessmentType>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentType` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentType` edge in the connection, with data from `Payment`. */
+export type AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyEdge = {
+  __typename?: 'AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyEdge';
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentType` at the end of the edge. */
+  node: AssessmentType;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByAssessmentTypeCode: PaymentsConnection;
+};
+
+
+/** A `AssessmentType` edge in the connection, with data from `Payment`. */
+export type AssessmentResultAssessmentTypesByPaymentResultIdAndAssessmentTypeCodeManyToManyEdgePaymentsByAssessmentTypeCodeArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
+};
+
 /**
  * A condition to be used against `AssessmentResult` object types. All fields are
  * tested for equality and combined with a logical ‘and.’
@@ -1744,8 +1925,46 @@ export type AssessmentResultCondition = {
   templateVersion?: InputMaybe<Scalars['String']['input']>;
   /** Checks for equality with the object’s `totalReadinessIndex` field. */
   totalReadinessIndex?: InputMaybe<Scalars['Int']['input']>;
+  /** Checks for equality with the object’s `unlockPaymentId` field. */
+  unlockPaymentId?: InputMaybe<Scalars['UUID']['input']>;
   /** Checks for equality with the object’s `userId` field. */
   userId?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+/** A connection to a list of `User` values, with data from `Payment`. */
+export type AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyConnection = {
+  __typename?: 'AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyConnection';
+  /** A list of edges which contains the `User`, info from the `Payment`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyEdge>;
+  /** A list of `User` objects. */
+  nodes: Array<User>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `User` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `User` edge in the connection, with data from `Payment`. */
+export type AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyEdge = {
+  __typename?: 'AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyEdge';
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `User` at the end of the edge. */
+  node: User;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByUserId: PaymentsConnection;
+};
+
+
+/** A `User` edge in the connection, with data from `Payment`. */
+export type AssessmentResultUsersByPaymentResultIdAndUserIdManyToManyEdgePaymentsByUserIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
 };
 
 /** A connection to a list of `AssessmentResult` values. */
@@ -1791,6 +2010,8 @@ export enum AssessmentResultsOrderBy {
   TemplateVersionDesc = 'TEMPLATE_VERSION_DESC',
   TotalReadinessIndexAsc = 'TOTAL_READINESS_INDEX_ASC',
   TotalReadinessIndexDesc = 'TOTAL_READINESS_INDEX_DESC',
+  UnlockPaymentIdAsc = 'UNLOCK_PAYMENT_ID_ASC',
+  UnlockPaymentIdDesc = 'UNLOCK_PAYMENT_ID_DESC',
   UserIdAsc = 'USER_ID_ASC',
   UserIdDesc = 'USER_ID_DESC'
 }
@@ -2899,6 +3120,8 @@ export type AssessmentType = {
   assessmentInterpretationBandsByAssessmentTypeCode: AssessmentInterpretationBandsConnection;
   /** Reads and enables pagination through a set of `AssessmentResult`. */
   assessmentResultsByAssessmentTypeCode: AssessmentResultsConnection;
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByPaymentAssessmentTypeCodeAndResultId: AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyConnection;
   /** Reads and enables pagination through a set of `AssessmentSection`. */
   assessmentSectionsByAssessmentTypeCode: AssessmentSectionsConnection;
   /** Reads and enables pagination through a set of `AssessmentSession`. */
@@ -2913,8 +3136,6 @@ export type AssessmentType = {
   assessmentTypeStageTablesByAssessmentTypeCode: AssessmentTypeStageTablesConnection;
   /** Unique identifier for the assessment type (e.g., ssri, prai) */
   code: Scalars['String']['output'];
-  /** Reads and enables pagination through a set of `CouponTable`. */
-  couponTablesByPaymentAssessmentTypeCodeAndCouponId: AssessmentTypeCouponTablesByPaymentAssessmentTypeCodeAndCouponIdManyToManyConnection;
   createdAt: Scalars['Datetime']['output'];
   description?: Maybe<Scalars['String']['output']>;
   displayOrder: Scalars['Int']['output'];
@@ -2928,6 +3149,8 @@ export type AssessmentType = {
   name: Scalars['String']['output'];
   /** Reads and enables pagination through a set of `Payment`. */
   paymentsByAssessmentCoupleAssessmentTypeCodeAndPaymentId: AssessmentTypePaymentsByAssessmentCoupleAssessmentTypeCodeAndPaymentIdManyToManyConnection;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentId: AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyConnection;
   /** Reads and enables pagination through a set of `Payment`. */
   paymentsByAssessmentSessionAssessmentTypeCodeAndPaymentId: AssessmentTypePaymentsByAssessmentSessionAssessmentTypeCodeAndPaymentIdManyToManyConnection;
   /** Reads and enables pagination through a set of `Payment`. */
@@ -3030,6 +3253,18 @@ export type AssessmentTypeAssessmentResultsByAssessmentTypeCodeArgs = {
 
 
 /** Defines available assessment types (SSRI, PRAI, etc.) with scoring and pricing configuration */
+export type AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
+};
+
+
+/** Defines available assessment types (SSRI, PRAI, etc.) with scoring and pricing configuration */
 export type AssessmentTypeAssessmentSectionsByAssessmentTypeCodeArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
@@ -3102,19 +3337,19 @@ export type AssessmentTypeAssessmentTypeStageTablesByAssessmentTypeCodeArgs = {
 
 
 /** Defines available assessment types (SSRI, PRAI, etc.) with scoring and pricing configuration */
-export type AssessmentTypeCouponTablesByPaymentAssessmentTypeCodeAndCouponIdArgs = {
+export type AssessmentTypePaymentsByAssessmentCoupleAssessmentTypeCodeAndPaymentIdArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<CouponTableCondition>;
+  condition?: InputMaybe<PaymentCondition>;
   first?: InputMaybe<Scalars['Int']['input']>;
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<CouponTablesOrderBy>>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
 };
 
 
 /** Defines available assessment types (SSRI, PRAI, etc.) with scoring and pricing configuration */
-export type AssessmentTypePaymentsByAssessmentCoupleAssessmentTypeCodeAndPaymentIdArgs = {
+export type AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
   condition?: InputMaybe<PaymentCondition>;
@@ -3292,6 +3527,42 @@ export type AssessmentTypeAssessmentInterpretationBandsByAssessmentResultAssessm
   orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
+/** A connection to a list of `AssessmentResult` values, with data from `Payment`. */
+export type AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyConnection = {
+  __typename?: 'AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyConnection';
+  /** A list of edges which contains the `AssessmentResult`, info from the `Payment`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyEdge>;
+  /** A list of `AssessmentResult` objects. */
+  nodes: Array<AssessmentResult>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentResult` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentResult` edge in the connection, with data from `Payment`. */
+export type AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyEdge = {
+  __typename?: 'AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyEdge';
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentResult` at the end of the edge. */
+  node: AssessmentResult;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByResultId: PaymentsConnection;
+};
+
+
+/** A `AssessmentResult` edge in the connection, with data from `Payment`. */
+export type AssessmentTypeAssessmentResultsByPaymentAssessmentTypeCodeAndResultIdManyToManyEdgePaymentsByResultIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
+};
+
 /** A connection to a list of `AssessmentSession` values, with data from `AssessmentCouple`. */
 export type AssessmentTypeAssessmentSessionsByAssessmentCoupleAssessmentTypeCodeAndPartnerASessionIdManyToManyConnection = {
   __typename?: 'AssessmentTypeAssessmentSessionsByAssessmentCoupleAssessmentTypeCodeAndPartnerASessionIdManyToManyConnection';
@@ -3377,42 +3648,6 @@ export type AssessmentTypeCondition = {
   isActive?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
-/** A connection to a list of `CouponTable` values, with data from `Payment`. */
-export type AssessmentTypeCouponTablesByPaymentAssessmentTypeCodeAndCouponIdManyToManyConnection = {
-  __typename?: 'AssessmentTypeCouponTablesByPaymentAssessmentTypeCodeAndCouponIdManyToManyConnection';
-  /** A list of edges which contains the `CouponTable`, info from the `Payment`, and the cursor to aid in pagination. */
-  edges: Array<AssessmentTypeCouponTablesByPaymentAssessmentTypeCodeAndCouponIdManyToManyEdge>;
-  /** A list of `CouponTable` objects. */
-  nodes: Array<CouponTable>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `CouponTable` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `CouponTable` edge in the connection, with data from `Payment`. */
-export type AssessmentTypeCouponTablesByPaymentAssessmentTypeCodeAndCouponIdManyToManyEdge = {
-  __typename?: 'AssessmentTypeCouponTablesByPaymentAssessmentTypeCodeAndCouponIdManyToManyEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `CouponTable` at the end of the edge. */
-  node: CouponTable;
-  /** Reads and enables pagination through a set of `Payment`. */
-  paymentsByCouponId: PaymentsConnection;
-};
-
-
-/** A `CouponTable` edge in the connection, with data from `Payment`. */
-export type AssessmentTypeCouponTablesByPaymentAssessmentTypeCodeAndCouponIdManyToManyEdgePaymentsByCouponIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PaymentCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
-};
-
 export type AssessmentTypeInfo = {
   __typename?: 'AssessmentTypeInfo';
   code: Scalars['String']['output'];
@@ -3477,6 +3712,42 @@ export type AssessmentTypePaymentsByAssessmentCoupleAssessmentTypeCodeAndPayment
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentCouplesOrderBy>>;
+};
+
+/** A connection to a list of `Payment` values, with data from `AssessmentResult`. */
+export type AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyConnection = {
+  __typename?: 'AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyConnection';
+  /** A list of edges which contains the `Payment`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyEdge>;
+  /** A list of `Payment` objects. */
+  nodes: Array<Payment>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `Payment` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyEdge = {
+  __typename?: 'AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUnlockPaymentId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `Payment` at the end of the edge. */
+  node: Payment;
+};
+
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type AssessmentTypePaymentsByAssessmentResultAssessmentTypeCodeAndUnlockPaymentIdManyToManyEdgeAssessmentResultsByUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 /** A connection to a list of `Payment` values, with data from `AssessmentSession`. */
@@ -3909,6 +4180,8 @@ export type CompleteAssessmentPayload = {
   message?: Maybe<Scalars['String']['output']>;
   pdfPath?: Maybe<Scalars['String']['output']>;
   result?: Maybe<AssessmentResult>;
+  /** Set whenever completion succeeds. The result field is null while it is locked. */
+  resultId?: Maybe<Scalars['UUID']['output']>;
   success: Scalars['Boolean']['output'];
   waitingForPartner?: Maybe<Scalars['Boolean']['output']>;
 };
@@ -3969,311 +4242,6 @@ export type CouponInfo = {
   discountValue: Scalars['Int']['output'];
 };
 
-/** Promo codes for one-time assessment payments. Simplified for single-purchase model. Managed via AdminCouponPlugin. */
-export type CouponTable = {
-  __typename?: 'CouponTable';
-  /** Reads and enables pagination through a set of `AssessmentType`. */
-  assessmentTypesByPaymentCouponIdAndAssessmentTypeCode: CouponTableAssessmentTypesByPaymentCouponIdAndAssessmentTypeCodeManyToManyConnection;
-  /** Unique coupon code (e.g., "LAUNCH50"). Case-insensitive. */
-  code: Scalars['String']['output'];
-  /** Reads and enables pagination through a set of `CouponUsageTable`. */
-  couponUsageTablesByCouponId: CouponUsageTablesConnection;
-  createdAt: Scalars['Datetime']['output'];
-  createdBy?: Maybe<Scalars['UUID']['output']>;
-  /** Running count of how many times this coupon has been used. */
-  currentUses: Scalars['Int']['output'];
-  description?: Maybe<Scalars['String']['output']>;
-  /** Type of discount: "percentage" (e.g., 20% off) or "flat" (e.g., ₹500 off) */
-  discountType: Scalars['String']['output'];
-  /** Discount amount: percentage value (20 for 20%) or paise (50000 for ₹500) */
-  discountValue: Scalars['Int']['output'];
-  id: Scalars['UUID']['output'];
-  isActive: Scalars['Boolean']['output'];
-  /** For percentage discounts only: maximum discount cap in paise (e.g., 100000 for max ₹1000 off) */
-  maxDiscountAmount?: Maybe<Scalars['Int']['output']>;
-  /** Total times this coupon can be used across all users. NULL = unlimited. */
-  maxTotalUses?: Maybe<Scalars['Int']['output']>;
-  /** Reads and enables pagination through a set of `Payment`. */
-  paymentsByCouponId: PaymentsConnection;
-  updatedAt: Scalars['Datetime']['output'];
-  /** Reads a single `User` that is related to this `CouponTable`. */
-  user?: Maybe<User>;
-  /** Reads and enables pagination through a set of `User`. */
-  usersByCouponUsageTableCouponIdAndUserId: CouponTableUsersByCouponUsageTableCouponIdAndUserIdManyToManyConnection;
-  /** Reads and enables pagination through a set of `User`. */
-  usersByPaymentCouponIdAndUserId: CouponTableUsersByPaymentCouponIdAndUserIdManyToManyConnection;
-  validFrom: Scalars['Datetime']['output'];
-  validUntil?: Maybe<Scalars['Datetime']['output']>;
-};
-
-
-/** Promo codes for one-time assessment payments. Simplified for single-purchase model. Managed via AdminCouponPlugin. */
-export type CouponTableAssessmentTypesByPaymentCouponIdAndAssessmentTypeCodeArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<AssessmentTypeCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<AssessmentTypesOrderBy>>;
-};
-
-
-/** Promo codes for one-time assessment payments. Simplified for single-purchase model. Managed via AdminCouponPlugin. */
-export type CouponTableCouponUsageTablesByCouponIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<CouponUsageTableCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<CouponUsageTablesOrderBy>>;
-};
-
-
-/** Promo codes for one-time assessment payments. Simplified for single-purchase model. Managed via AdminCouponPlugin. */
-export type CouponTablePaymentsByCouponIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PaymentCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
-};
-
-
-/** Promo codes for one-time assessment payments. Simplified for single-purchase model. Managed via AdminCouponPlugin. */
-export type CouponTableUsersByCouponUsageTableCouponIdAndUserIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<UserCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<UsersOrderBy>>;
-};
-
-
-/** Promo codes for one-time assessment payments. Simplified for single-purchase model. Managed via AdminCouponPlugin. */
-export type CouponTableUsersByPaymentCouponIdAndUserIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<UserCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<UsersOrderBy>>;
-};
-
-/** A connection to a list of `AssessmentType` values, with data from `Payment`. */
-export type CouponTableAssessmentTypesByPaymentCouponIdAndAssessmentTypeCodeManyToManyConnection = {
-  __typename?: 'CouponTableAssessmentTypesByPaymentCouponIdAndAssessmentTypeCodeManyToManyConnection';
-  /** A list of edges which contains the `AssessmentType`, info from the `Payment`, and the cursor to aid in pagination. */
-  edges: Array<CouponTableAssessmentTypesByPaymentCouponIdAndAssessmentTypeCodeManyToManyEdge>;
-  /** A list of `AssessmentType` objects. */
-  nodes: Array<AssessmentType>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `AssessmentType` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `AssessmentType` edge in the connection, with data from `Payment`. */
-export type CouponTableAssessmentTypesByPaymentCouponIdAndAssessmentTypeCodeManyToManyEdge = {
-  __typename?: 'CouponTableAssessmentTypesByPaymentCouponIdAndAssessmentTypeCodeManyToManyEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `AssessmentType` at the end of the edge. */
-  node: AssessmentType;
-  /** Reads and enables pagination through a set of `Payment`. */
-  paymentsByAssessmentTypeCode: PaymentsConnection;
-};
-
-
-/** A `AssessmentType` edge in the connection, with data from `Payment`. */
-export type CouponTableAssessmentTypesByPaymentCouponIdAndAssessmentTypeCodeManyToManyEdgePaymentsByAssessmentTypeCodeArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PaymentCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
-};
-
-/**
- * A condition to be used against `CouponTable` object types. All fields are tested
- * for equality and combined with a logical ‘and.’
- */
-export type CouponTableCondition = {
-  /** Checks for equality with the object’s `code` field. */
-  code?: InputMaybe<Scalars['String']['input']>;
-  /** Checks for equality with the object’s `createdBy` field. */
-  createdBy?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `id` field. */
-  id?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `isActive` field. */
-  isActive?: InputMaybe<Scalars['Boolean']['input']>;
-};
-
-/** An input for mutations affecting `CouponTable` */
-export type CouponTableInput = {
-  /** Unique coupon code (e.g., "LAUNCH50"). Case-insensitive. */
-  code: Scalars['String']['input'];
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  createdBy?: InputMaybe<Scalars['UUID']['input']>;
-  /** Running count of how many times this coupon has been used. */
-  currentUses?: InputMaybe<Scalars['Int']['input']>;
-  description?: InputMaybe<Scalars['String']['input']>;
-  /** Type of discount: "percentage" (e.g., 20% off) or "flat" (e.g., ₹500 off) */
-  discountType: Scalars['String']['input'];
-  /** Discount amount: percentage value (20 for 20%) or paise (50000 for ₹500) */
-  discountValue: Scalars['Int']['input'];
-  id?: InputMaybe<Scalars['UUID']['input']>;
-  isActive?: InputMaybe<Scalars['Boolean']['input']>;
-  /** For percentage discounts only: maximum discount cap in paise (e.g., 100000 for max ₹1000 off) */
-  maxDiscountAmount?: InputMaybe<Scalars['Int']['input']>;
-  /** Total times this coupon can be used across all users. NULL = unlimited. */
-  maxTotalUses?: InputMaybe<Scalars['Int']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  validFrom?: InputMaybe<Scalars['Datetime']['input']>;
-  validUntil?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
-/** Represents an update to a `CouponTable`. Fields that are set will be updated. */
-export type CouponTablePatch = {
-  /** Unique coupon code (e.g., "LAUNCH50"). Case-insensitive. */
-  code?: InputMaybe<Scalars['String']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  createdBy?: InputMaybe<Scalars['UUID']['input']>;
-  /** Running count of how many times this coupon has been used. */
-  currentUses?: InputMaybe<Scalars['Int']['input']>;
-  description?: InputMaybe<Scalars['String']['input']>;
-  /** Type of discount: "percentage" (e.g., 20% off) or "flat" (e.g., ₹500 off) */
-  discountType?: InputMaybe<Scalars['String']['input']>;
-  /** Discount amount: percentage value (20 for 20%) or paise (50000 for ₹500) */
-  discountValue?: InputMaybe<Scalars['Int']['input']>;
-  id?: InputMaybe<Scalars['UUID']['input']>;
-  isActive?: InputMaybe<Scalars['Boolean']['input']>;
-  /** For percentage discounts only: maximum discount cap in paise (e.g., 100000 for max ₹1000 off) */
-  maxDiscountAmount?: InputMaybe<Scalars['Int']['input']>;
-  /** Total times this coupon can be used across all users. NULL = unlimited. */
-  maxTotalUses?: InputMaybe<Scalars['Int']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  validFrom?: InputMaybe<Scalars['Datetime']['input']>;
-  validUntil?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
-/** A connection to a list of `User` values, with data from `CouponUsageTable`. */
-export type CouponTableUsersByCouponUsageTableCouponIdAndUserIdManyToManyConnection = {
-  __typename?: 'CouponTableUsersByCouponUsageTableCouponIdAndUserIdManyToManyConnection';
-  /** A list of edges which contains the `User`, info from the `CouponUsageTable`, and the cursor to aid in pagination. */
-  edges: Array<CouponTableUsersByCouponUsageTableCouponIdAndUserIdManyToManyEdge>;
-  /** A list of `User` objects. */
-  nodes: Array<User>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `User` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `User` edge in the connection, with data from `CouponUsageTable`. */
-export type CouponTableUsersByCouponUsageTableCouponIdAndUserIdManyToManyEdge = {
-  __typename?: 'CouponTableUsersByCouponUsageTableCouponIdAndUserIdManyToManyEdge';
-  /** Reads and enables pagination through a set of `CouponUsageTable`. */
-  couponUsageTablesByUserId: CouponUsageTablesConnection;
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `User` at the end of the edge. */
-  node: User;
-};
-
-
-/** A `User` edge in the connection, with data from `CouponUsageTable`. */
-export type CouponTableUsersByCouponUsageTableCouponIdAndUserIdManyToManyEdgeCouponUsageTablesByUserIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<CouponUsageTableCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<CouponUsageTablesOrderBy>>;
-};
-
-/** A connection to a list of `User` values, with data from `Payment`. */
-export type CouponTableUsersByPaymentCouponIdAndUserIdManyToManyConnection = {
-  __typename?: 'CouponTableUsersByPaymentCouponIdAndUserIdManyToManyConnection';
-  /** A list of edges which contains the `User`, info from the `Payment`, and the cursor to aid in pagination. */
-  edges: Array<CouponTableUsersByPaymentCouponIdAndUserIdManyToManyEdge>;
-  /** A list of `User` objects. */
-  nodes: Array<User>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `User` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `User` edge in the connection, with data from `Payment`. */
-export type CouponTableUsersByPaymentCouponIdAndUserIdManyToManyEdge = {
-  __typename?: 'CouponTableUsersByPaymentCouponIdAndUserIdManyToManyEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `User` at the end of the edge. */
-  node: User;
-  /** Reads and enables pagination through a set of `Payment`. */
-  paymentsByUserId: PaymentsConnection;
-};
-
-
-/** A `User` edge in the connection, with data from `Payment`. */
-export type CouponTableUsersByPaymentCouponIdAndUserIdManyToManyEdgePaymentsByUserIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PaymentCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
-};
-
-/** A connection to a list of `CouponTable` values. */
-export type CouponTablesConnection = {
-  __typename?: 'CouponTablesConnection';
-  /** A list of edges which contains the `CouponTable` and cursor to aid in pagination. */
-  edges: Array<CouponTablesEdge>;
-  /** A list of `CouponTable` objects. */
-  nodes: Array<CouponTable>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `CouponTable` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `CouponTable` edge in the connection. */
-export type CouponTablesEdge = {
-  __typename?: 'CouponTablesEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `CouponTable` at the end of the edge. */
-  node: CouponTable;
-};
-
-/** Methods to use when ordering `CouponTable`. */
-export enum CouponTablesOrderBy {
-  CodeAsc = 'CODE_ASC',
-  CodeDesc = 'CODE_DESC',
-  CreatedByAsc = 'CREATED_BY_ASC',
-  CreatedByDesc = 'CREATED_BY_DESC',
-  IdAsc = 'ID_ASC',
-  IdDesc = 'ID_DESC',
-  IsActiveAsc = 'IS_ACTIVE_ASC',
-  IsActiveDesc = 'IS_ACTIVE_DESC',
-  Natural = 'NATURAL',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC'
-}
-
 export type CouponUsageListPayload = {
   __typename?: 'CouponUsageListPayload';
   totalCount: Scalars['Int']['output'];
@@ -4285,108 +4253,13 @@ export type CouponUsageRecord = {
   couponId: Scalars['UUID']['output'];
   discountAmount: Scalars['Int']['output'];
   id: Scalars['UUID']['output'];
-  paymentId: Scalars['UUID']['output'];
+  /** Null when the coupon was used on the workbook. */
+  paymentId?: Maybe<Scalars['UUID']['output']>;
   usedAt: Scalars['Datetime']['output'];
   userEmail?: Maybe<Scalars['String']['output']>;
   userId: Scalars['UUID']['output'];
   userName?: Maybe<Scalars['String']['output']>;
 };
-
-/** Tracks coupon redemptions for analytics. One-to-one with payments since users pay only once. */
-export type CouponUsageTable = {
-  __typename?: 'CouponUsageTable';
-  /** Reads a single `CouponTable` that is related to this `CouponUsageTable`. */
-  coupon?: Maybe<CouponTable>;
-  couponId: Scalars['UUID']['output'];
-  /** Amount user saved in paise (e.g., 50000 for ₹500 discount) */
-  discountAmount: Scalars['Int']['output'];
-  id: Scalars['UUID']['output'];
-  /** Reads a single `Payment` that is related to this `CouponUsageTable`. */
-  payment?: Maybe<Payment>;
-  paymentId: Scalars['UUID']['output'];
-  usedAt: Scalars['Datetime']['output'];
-  /** Reads a single `User` that is related to this `CouponUsageTable`. */
-  user?: Maybe<User>;
-  userId: Scalars['UUID']['output'];
-};
-
-/**
- * A condition to be used against `CouponUsageTable` object types. All fields are
- * tested for equality and combined with a logical ‘and.’
- */
-export type CouponUsageTableCondition = {
-  /** Checks for equality with the object’s `couponId` field. */
-  couponId?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `id` field. */
-  id?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `paymentId` field. */
-  paymentId?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `usedAt` field. */
-  usedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `userId` field. */
-  userId?: InputMaybe<Scalars['UUID']['input']>;
-};
-
-/** An input for mutations affecting `CouponUsageTable` */
-export type CouponUsageTableInput = {
-  couponId: Scalars['UUID']['input'];
-  /** Amount user saved in paise (e.g., 50000 for ₹500 discount) */
-  discountAmount: Scalars['Int']['input'];
-  id?: InputMaybe<Scalars['UUID']['input']>;
-  paymentId: Scalars['UUID']['input'];
-  usedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  userId: Scalars['UUID']['input'];
-};
-
-/** Represents an update to a `CouponUsageTable`. Fields that are set will be updated. */
-export type CouponUsageTablePatch = {
-  couponId?: InputMaybe<Scalars['UUID']['input']>;
-  /** Amount user saved in paise (e.g., 50000 for ₹500 discount) */
-  discountAmount?: InputMaybe<Scalars['Int']['input']>;
-  id?: InputMaybe<Scalars['UUID']['input']>;
-  paymentId?: InputMaybe<Scalars['UUID']['input']>;
-  usedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  userId?: InputMaybe<Scalars['UUID']['input']>;
-};
-
-/** A connection to a list of `CouponUsageTable` values. */
-export type CouponUsageTablesConnection = {
-  __typename?: 'CouponUsageTablesConnection';
-  /** A list of edges which contains the `CouponUsageTable` and cursor to aid in pagination. */
-  edges: Array<CouponUsageTablesEdge>;
-  /** A list of `CouponUsageTable` objects. */
-  nodes: Array<CouponUsageTable>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `CouponUsageTable` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `CouponUsageTable` edge in the connection. */
-export type CouponUsageTablesEdge = {
-  __typename?: 'CouponUsageTablesEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `CouponUsageTable` at the end of the edge. */
-  node: CouponUsageTable;
-};
-
-/** Methods to use when ordering `CouponUsageTable`. */
-export enum CouponUsageTablesOrderBy {
-  CouponIdAsc = 'COUPON_ID_ASC',
-  CouponIdDesc = 'COUPON_ID_DESC',
-  IdAsc = 'ID_ASC',
-  IdDesc = 'ID_DESC',
-  Natural = 'NATURAL',
-  PaymentIdAsc = 'PAYMENT_ID_ASC',
-  PaymentIdDesc = 'PAYMENT_ID_DESC',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  UsedAtAsc = 'USED_AT_ASC',
-  UsedAtDesc = 'USED_AT_DESC',
-  UserIdAsc = 'USER_ID_ASC',
-  UserIdDesc = 'USER_ID_DESC'
-}
 
 export type CouponsListPayload = {
   __typename?: 'CouponsListPayload';
@@ -4603,80 +4476,6 @@ export type CreateCouponPayload = {
   success: Scalars['Boolean']['output'];
 };
 
-/** All input for the create `CouponTable` mutation. */
-export type CreateCouponTableInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `CouponTable` to be created by this mutation. */
-  couponTable: CouponTableInput;
-};
-
-/** The output of our create `CouponTable` mutation. */
-export type CreateCouponTablePayload = {
-  __typename?: 'CreateCouponTablePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `CouponTable` that was created by this mutation. */
-  couponTable?: Maybe<CouponTable>;
-  /** An edge for our `CouponTable`. May be used by Relay 1. */
-  couponTableEdge?: Maybe<CouponTablesEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** Reads a single `User` that is related to this `CouponTable`. */
-  user?: Maybe<User>;
-};
-
-
-/** The output of our create `CouponTable` mutation. */
-export type CreateCouponTablePayloadCouponTableEdgeArgs = {
-  orderBy?: Array<CouponTablesOrderBy>;
-};
-
-/** All input for the create `CouponUsageTable` mutation. */
-export type CreateCouponUsageTableInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `CouponUsageTable` to be created by this mutation. */
-  couponUsageTable: CouponUsageTableInput;
-};
-
-/** The output of our create `CouponUsageTable` mutation. */
-export type CreateCouponUsageTablePayload = {
-  __typename?: 'CreateCouponUsageTablePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Reads a single `CouponTable` that is related to this `CouponUsageTable`. */
-  coupon?: Maybe<CouponTable>;
-  /** The `CouponUsageTable` that was created by this mutation. */
-  couponUsageTable?: Maybe<CouponUsageTable>;
-  /** An edge for our `CouponUsageTable`. May be used by Relay 1. */
-  couponUsageTableEdge?: Maybe<CouponUsageTablesEdge>;
-  /** Reads a single `Payment` that is related to this `CouponUsageTable`. */
-  payment?: Maybe<Payment>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** Reads a single `User` that is related to this `CouponUsageTable`. */
-  user?: Maybe<User>;
-};
-
-
-/** The output of our create `CouponUsageTable` mutation. */
-export type CreateCouponUsageTablePayloadCouponUsageTableEdgeArgs = {
-  orderBy?: Array<CouponUsageTablesOrderBy>;
-};
-
 /** bandScope: "section" for per-dimension scores (10-100), "overall" for total readiness index */
 export type CreateInterpretationBandInput = {
   assessmentType?: InputMaybe<Scalars['String']['input']>;
@@ -4702,6 +4501,8 @@ export type CreatePaymentOrderInput = {
   assessmentType?: InputMaybe<Scalars['String']['input']>;
   clientInfo?: InputMaybe<Scalars['String']['input']>;
   couponCode?: InputMaybe<Scalars['String']['input']>;
+  /** The locked result being bought. Required unless the assessment type is for couples. */
+  resultId?: InputMaybe<Scalars['UUID']['input']>;
 };
 
 export type CreatePaymentOrderPayload = {
@@ -4778,39 +4579,6 @@ export type CreateReminderEmailPayload = {
 /** The output of our create `ReminderEmail` mutation. */
 export type CreateReminderEmailPayloadReminderEmailEdgeArgs = {
   orderBy?: Array<ReminderEmailsOrderBy>;
-};
-
-/** All input for the create `User` mutation. */
-export type CreateUserInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `User` to be created by this mutation. */
-  user: UserInput;
-};
-
-/** The output of our create `User` mutation. */
-export type CreateUserPayload = {
-  __typename?: 'CreateUserPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `User` that was created by this mutation. */
-  user?: Maybe<User>;
-  /** An edge for our `User`. May be used by Relay 1. */
-  userEdge?: Maybe<UsersEdge>;
-};
-
-
-/** The output of our create `User` mutation. */
-export type CreateUserPayloadUserEdgeArgs = {
-  orderBy?: Array<UsersOrderBy>;
 };
 
 export type CreateWorkbookOrderInput = {
@@ -4927,99 +4695,6 @@ export type DeleteCouponPayload = {
   success: Scalars['Boolean']['output'];
 };
 
-/** All input for the `deleteCouponTableByCode` mutation. */
-export type DeleteCouponTableByCodeInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** Unique coupon code (e.g., "LAUNCH50"). Case-insensitive. */
-  code: Scalars['String']['input'];
-};
-
-/** All input for the `deleteCouponTable` mutation. */
-export type DeleteCouponTableInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  id: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `CouponTable` mutation. */
-export type DeleteCouponTablePayload = {
-  __typename?: 'DeleteCouponTablePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `CouponTable` that was deleted by this mutation. */
-  couponTable?: Maybe<CouponTable>;
-  /** An edge for our `CouponTable`. May be used by Relay 1. */
-  couponTableEdge?: Maybe<CouponTablesEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** Reads a single `User` that is related to this `CouponTable`. */
-  user?: Maybe<User>;
-};
-
-
-/** The output of our delete `CouponTable` mutation. */
-export type DeleteCouponTablePayloadCouponTableEdgeArgs = {
-  orderBy?: Array<CouponTablesOrderBy>;
-};
-
-/** All input for the `deleteCouponUsageTableByPaymentId` mutation. */
-export type DeleteCouponUsageTableByPaymentIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  paymentId: Scalars['UUID']['input'];
-};
-
-/** All input for the `deleteCouponUsageTable` mutation. */
-export type DeleteCouponUsageTableInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  id: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `CouponUsageTable` mutation. */
-export type DeleteCouponUsageTablePayload = {
-  __typename?: 'DeleteCouponUsageTablePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Reads a single `CouponTable` that is related to this `CouponUsageTable`. */
-  coupon?: Maybe<CouponTable>;
-  /** The `CouponUsageTable` that was deleted by this mutation. */
-  couponUsageTable?: Maybe<CouponUsageTable>;
-  /** An edge for our `CouponUsageTable`. May be used by Relay 1. */
-  couponUsageTableEdge?: Maybe<CouponUsageTablesEdge>;
-  /** Reads a single `Payment` that is related to this `CouponUsageTable`. */
-  payment?: Maybe<Payment>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** Reads a single `User` that is related to this `CouponUsageTable`. */
-  user?: Maybe<User>;
-};
-
-
-/** The output of our delete `CouponUsageTable` mutation. */
-export type DeleteCouponUsageTablePayloadCouponUsageTableEdgeArgs = {
-  orderBy?: Array<CouponUsageTablesOrderBy>;
-};
-
 export type DeleteInterpretationBandInput = {
   id: Scalars['UUID']['input'];
 };
@@ -5060,38 +4735,6 @@ export type DeleteRecommendedActionPayload = {
   __typename?: 'DeleteRecommendedActionPayload';
   message?: Maybe<Scalars['String']['output']>;
   success: Scalars['Boolean']['output'];
-};
-
-/** All input for the `deleteUser` mutation. */
-export type DeleteUserInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  id: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `User` mutation. */
-export type DeleteUserPayload = {
-  __typename?: 'DeleteUserPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `User` that was deleted by this mutation. */
-  user?: Maybe<User>;
-  /** An edge for our `User`. May be used by Relay 1. */
-  userEdge?: Maybe<UsersEdge>;
-};
-
-
-/** The output of our delete `User` mutation. */
-export type DeleteUserPayloadUserEdgeArgs = {
-  orderBy?: Array<UsersOrderBy>;
 };
 
 export enum DiscountType {
@@ -5182,40 +4825,6 @@ export type GenderCohort = {
   totalScore: CohortTotalScore;
 };
 
-/** A connection to a list of `GetDemographicCohortStatsRecord` values. */
-export type GetDemographicCohortStatsConnection = {
-  __typename?: 'GetDemographicCohortStatsConnection';
-  /** A list of edges which contains the `GetDemographicCohortStatsRecord` and cursor to aid in pagination. */
-  edges: Array<GetDemographicCohortStatsEdge>;
-  /** A list of `GetDemographicCohortStatsRecord` objects. */
-  nodes: Array<GetDemographicCohortStatsRecord>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `GetDemographicCohortStatsRecord` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `GetDemographicCohortStatsRecord` edge in the connection. */
-export type GetDemographicCohortStatsEdge = {
-  __typename?: 'GetDemographicCohortStatsEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `GetDemographicCohortStatsRecord` at the end of the edge. */
-  node: GetDemographicCohortStatsRecord;
-};
-
-export type GetDemographicCohortStatsRecord = {
-  __typename?: 'GetDemographicCohortStatsRecord';
-  avgLifestyleScore?: Maybe<Scalars['BigFloat']['output']>;
-  avgMentalScore?: Maybe<Scalars['BigFloat']['output']>;
-  avgPhysicalScore?: Maybe<Scalars['BigFloat']['output']>;
-  avgPsychologicalScore?: Maybe<Scalars['BigFloat']['output']>;
-  avgSocialScore?: Maybe<Scalars['BigFloat']['output']>;
-  avgTotalReadinessIndex?: Maybe<Scalars['BigFloat']['output']>;
-  cohortType?: Maybe<Scalars['String']['output']>;
-  totalAssessments?: Maybe<Scalars['Int']['output']>;
-};
-
 export type GrantAdminAccessInput = {
   userId: Scalars['UUID']['input'];
 };
@@ -5236,31 +4845,6 @@ export type GrantInternalAccessPayload = {
   message?: Maybe<Scalars['String']['output']>;
   success: Scalars['Boolean']['output'];
   user?: Maybe<User>;
-};
-
-/** All input for the `incrementCouponUsage` mutation. */
-export type IncrementCouponUsageInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  pCouponId: Scalars['UUID']['input'];
-  pDiscountAmount: Scalars['Int']['input'];
-  pPaymentId: Scalars['UUID']['input'];
-  pUserId: Scalars['UUID']['input'];
-};
-
-/** The output of our `incrementCouponUsage` mutation. */
-export type IncrementCouponUsagePayload = {
-  __typename?: 'IncrementCouponUsagePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
 };
 
 export type JoinCoupleAssessmentInput = {
@@ -5345,10 +4929,6 @@ export type Mutation = {
   createAssessmentType?: Maybe<AssessmentTypePayload>;
   /** Creates a single `AssessmentTypeStageTable`. */
   createAssessmentTypeStageTable?: Maybe<CreateAssessmentTypeStageTablePayload>;
-  /** Creates a single `CouponTable`. */
-  createCouponTable?: Maybe<CreateCouponTablePayload>;
-  /** Creates a single `CouponUsageTable`. */
-  createCouponUsageTable?: Maybe<CreateCouponUsageTablePayload>;
   /** Create a new interpretation band (admin only) */
   createInterpretationBand?: Maybe<CreateInterpretationBandPayload>;
   createPaymentOrder?: Maybe<CreatePaymentOrderPayload>;
@@ -5356,8 +4936,6 @@ export type Mutation = {
   createRecommendedAction?: Maybe<CreateRecommendedActionPayload>;
   /** Creates a single `ReminderEmail`. */
   createReminderEmail?: Maybe<CreateReminderEmailPayload>;
-  /** Creates a single `User`. */
-  createUser?: Maybe<CreateUserPayload>;
   createWorkbookOrder?: Maybe<CreateWorkbookOrderPayload>;
   /** Soft-deactivate a section on a draft assessment type (admin only). */
   deactivateAssessmentSection?: Maybe<DeactivateAssessmentSectionPayload>;
@@ -5373,14 +4951,6 @@ export type Mutation = {
   deleteAssessmentTypeStageTable?: Maybe<DeleteAssessmentTypeStageTablePayload>;
   /** Deletes a single `AssessmentTypeStageTable` using a unique key. */
   deleteAssessmentTypeStageTableByAssessmentTypeCodeAndDisplayOrder?: Maybe<DeleteAssessmentTypeStageTablePayload>;
-  /** Deletes a single `CouponTable` using a unique key. */
-  deleteCouponTable?: Maybe<DeleteCouponTablePayload>;
-  /** Deletes a single `CouponTable` using a unique key. */
-  deleteCouponTableByCode?: Maybe<DeleteCouponTablePayload>;
-  /** Deletes a single `CouponUsageTable` using a unique key. */
-  deleteCouponUsageTable?: Maybe<DeleteCouponUsageTablePayload>;
-  /** Deletes a single `CouponUsageTable` using a unique key. */
-  deleteCouponUsageTableByPaymentId?: Maybe<DeleteCouponUsageTablePayload>;
   /** Delete an interpretation band (admin only) */
   deleteInterpretationBand?: Maybe<DeleteInterpretationBandPayload>;
   /**
@@ -5391,8 +4961,6 @@ export type Mutation = {
   deleteMyAssessment?: Maybe<DeleteMyAssessmentPayload>;
   /** Delete a recommended action (admin only) */
   deleteRecommendedAction?: Maybe<DeleteRecommendedActionPayload>;
-  /** Deletes a single `User` using a unique key. */
-  deleteUser?: Maybe<DeleteUserPayload>;
   /**
    * If you've forgotten your password, use this mutation to request a password reset.
    * If the email is registered, you'll receive an email with a reset token.
@@ -5410,8 +4978,6 @@ export type Mutation = {
    * Note: Admins are always internal and cannot have internal access revoked.
    */
   grantInternalAccess?: Maybe<GrantInternalAccessPayload>;
-  /** Increments coupon usage counter and records the usage for analytics. Called after successful payment. */
-  incrementCouponUsage?: Maybe<IncrementCouponUsagePayload>;
   /**
    * Join a dyadic assessment as Partner B using the invite code from Partner A.
    * No additional payment is required.
@@ -5494,14 +5060,6 @@ export type Mutation = {
   updateAssessmentTypeStageTableByAssessmentTypeCodeAndDisplayOrder?: Maybe<UpdateAssessmentTypeStageTablePayload>;
   /** Update global stage labels for an assessment type (admin only). */
   updateAssessmentTypeStages?: Maybe<UpdateAssessmentTypeStagesPayload>;
-  /** Updates a single `CouponTable` using a unique key and a patch. */
-  updateCouponTable?: Maybe<UpdateCouponTablePayload>;
-  /** Updates a single `CouponTable` using a unique key and a patch. */
-  updateCouponTableByCode?: Maybe<UpdateCouponTablePayload>;
-  /** Updates a single `CouponUsageTable` using a unique key and a patch. */
-  updateCouponUsageTable?: Maybe<UpdateCouponUsageTablePayload>;
-  /** Updates a single `CouponUsageTable` using a unique key and a patch. */
-  updateCouponUsageTableByPaymentId?: Maybe<UpdateCouponUsageTablePayload>;
   /** Update an existing interpretation band (admin only) */
   updateInterpretationBand?: Maybe<UpdateInterpretationBandPayload>;
   /** Update an existing recommended action (admin only) */
@@ -5696,18 +5254,6 @@ export type MutationCreateAssessmentTypeStageTableArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateCouponTableArgs = {
-  input: CreateCouponTableInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateCouponUsageTableArgs = {
-  input: CreateCouponUsageTableInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationCreateInterpretationBandArgs = {
   input: CreateInterpretationBandInput;
 };
@@ -5728,12 +5274,6 @@ export type MutationCreateRecommendedActionArgs = {
 /** The root mutation type which contains root level fields which mutate data. */
 export type MutationCreateReminderEmailArgs = {
   input: CreateReminderEmailInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateUserArgs = {
-  input: CreateUserInput;
 };
 
 
@@ -5780,30 +5320,6 @@ export type MutationDeleteAssessmentTypeStageTableByAssessmentTypeCodeAndDisplay
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteCouponTableArgs = {
-  input: DeleteCouponTableInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteCouponTableByCodeArgs = {
-  input: DeleteCouponTableByCodeInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteCouponUsageTableArgs = {
-  input: DeleteCouponUsageTableInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteCouponUsageTableByPaymentIdArgs = {
-  input: DeleteCouponUsageTableByPaymentIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteInterpretationBandArgs = {
   input: DeleteInterpretationBandInput;
 };
@@ -5822,12 +5338,6 @@ export type MutationDeleteRecommendedActionArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteUserArgs = {
-  input: DeleteUserInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationForgotPasswordArgs = {
   input: ForgotPasswordInput;
 };
@@ -5842,12 +5352,6 @@ export type MutationGrantAdminAccessArgs = {
 /** The root mutation type which contains root level fields which mutate data. */
 export type MutationGrantInternalAccessArgs = {
   input: GrantInternalAccessInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationIncrementCouponUsageArgs = {
-  input: IncrementCouponUsageInput;
 };
 
 
@@ -6027,30 +5531,6 @@ export type MutationUpdateAssessmentTypeStagesArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateCouponTableArgs = {
-  input: UpdateCouponTableInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateCouponTableByCodeArgs = {
-  input: UpdateCouponTableByCodeInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateCouponUsageTableArgs = {
-  input: UpdateCouponUsageTableInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateCouponUsageTableByPaymentIdArgs = {
-  input: UpdateCouponUsageTableByPaymentIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateInterpretationBandArgs = {
   input: UpdateInterpretationBandInput;
 };
@@ -6135,7 +5615,13 @@ export type Payment = {
   /** Reads and enables pagination through a set of `AssessmentCouple`. */
   assessmentCouples: AssessmentCouplesConnection;
   /** Reads and enables pagination through a set of `AssessmentCouple`. */
+  assessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleId: PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyConnection;
+  /** Reads and enables pagination through a set of `AssessmentCouple`. */
   assessmentCouplesByAssessmentSessionPaymentIdAndCoupleId: PaymentAssessmentCouplesByAssessmentSessionPaymentIdAndCoupleIdManyToManyConnection;
+  /** Reads and enables pagination through a set of `AssessmentInterpretationBand`. */
+  assessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandId: PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyConnection;
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUnlockPaymentId: AssessmentResultsConnection;
   /** Reads and enables pagination through a set of `AssessmentSession`. */
   assessmentSessions: AssessmentSessionsConnection;
   /** Reads and enables pagination through a set of `AssessmentSession`. */
@@ -6148,13 +5634,11 @@ export type Payment = {
   /** Reads and enables pagination through a set of `AssessmentType`. */
   assessmentTypesByAssessmentCouplePaymentIdAndAssessmentTypeCode: PaymentAssessmentTypesByAssessmentCouplePaymentIdAndAssessmentTypeCodeManyToManyConnection;
   /** Reads and enables pagination through a set of `AssessmentType`. */
+  assessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCode: PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyConnection;
+  /** Reads and enables pagination through a set of `AssessmentType`. */
   assessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeCode: PaymentAssessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeCodeManyToManyConnection;
-  /** Reads a single `CouponTable` that is related to this `Payment`. */
-  coupon?: Maybe<CouponTable>;
   /** Reference to coupon used for this payment, if any. */
   couponId?: Maybe<Scalars['UUID']['output']>;
-  /** Reads a single `CouponUsageTable` that is related to this `Payment`. */
-  couponUsageTable?: Maybe<CouponUsageTable>;
   createdAt: Scalars['Datetime']['output'];
   currency: Scalars['String']['output'];
   /** Discount amount applied in paise (e.g., 50000 for ₹500 off). Defaults to 0. */
@@ -6170,11 +5654,16 @@ export type Payment = {
   razorpayOrderId?: Maybe<Scalars['String']['output']>;
   razorpayPaymentId?: Maybe<Scalars['String']['output']>;
   razorpaySignature?: Maybe<Scalars['String']['output']>;
+  /** Reads a single `AssessmentResult` that is related to this `Payment`. */
+  result?: Maybe<AssessmentResult>;
+  resultId?: Maybe<Scalars['UUID']['output']>;
   status: PaymentStatus;
   updatedAt: Scalars['Datetime']['output'];
   /** Reads a single `User` that is related to this `Payment`. */
   user?: Maybe<User>;
   userId: Scalars['UUID']['output'];
+  /** Reads and enables pagination through a set of `User`. */
+  usersByAssessmentResultUnlockPaymentIdAndUserId: PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyConnection;
   /** Reads and enables pagination through a set of `User`. */
   usersByAssessmentSessionPaymentIdAndUserId: PaymentUsersByAssessmentSessionPaymentIdAndUserIdManyToManyConnection;
 };
@@ -6182,6 +5671,18 @@ export type Payment = {
 
 /** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
 export type PaymentAssessmentCouplesArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentCoupleCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentCouplesOrderBy>>;
+};
+
+
+/** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
+export type PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
   condition?: InputMaybe<AssessmentCoupleCondition>;
@@ -6201,6 +5702,30 @@ export type PaymentAssessmentCouplesByAssessmentSessionPaymentIdAndCoupleIdArgs 
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentCouplesOrderBy>>;
+};
+
+
+/** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
+export type PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentInterpretationBandCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentInterpretationBandsOrderBy>>;
+};
+
+
+/** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
+export type PaymentAssessmentResultsByUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 
@@ -6253,6 +5778,18 @@ export type PaymentAssessmentTypesByAssessmentCouplePaymentIdAndAssessmentTypeCo
 
 
 /** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
+export type PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentTypeCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentTypesOrderBy>>;
+};
+
+
+/** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
 export type PaymentAssessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeCodeArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
@@ -6265,6 +5802,18 @@ export type PaymentAssessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeC
 
 
 /** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
+export type PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<UserCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<UsersOrderBy>>;
+};
+
+
+/** Payment records for audit trail and reconciliation. Amounts are in INR paise. Used for one-time test purchases. */
 export type PaymentUsersByAssessmentSessionPaymentIdAndUserIdArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
@@ -6273,6 +5822,42 @@ export type PaymentUsersByAssessmentSessionPaymentIdAndUserIdArgs = {
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<UsersOrderBy>>;
+};
+
+/** A connection to a list of `AssessmentCouple` values, with data from `AssessmentResult`. */
+export type PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyConnection = {
+  __typename?: 'PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyConnection';
+  /** A list of edges which contains the `AssessmentCouple`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyEdge>;
+  /** A list of `AssessmentCouple` objects. */
+  nodes: Array<AssessmentCouple>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentCouple` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentCouple` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyEdge = {
+  __typename?: 'PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByCoupleId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentCouple` at the end of the edge. */
+  node: AssessmentCouple;
+};
+
+
+/** A `AssessmentCouple` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentCouplesByAssessmentResultUnlockPaymentIdAndCoupleIdManyToManyEdgeAssessmentResultsByCoupleIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 /** A connection to a list of `AssessmentCouple` values, with data from `AssessmentSession`. */
@@ -6309,6 +5894,42 @@ export type PaymentAssessmentCouplesByAssessmentSessionPaymentIdAndCoupleIdManyT
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentSessionsOrderBy>>;
+};
+
+/** A connection to a list of `AssessmentInterpretationBand` values, with data from `AssessmentResult`. */
+export type PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyConnection = {
+  __typename?: 'PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyConnection';
+  /** A list of edges which contains the `AssessmentInterpretationBand`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyEdge>;
+  /** A list of `AssessmentInterpretationBand` objects. */
+  nodes: Array<AssessmentInterpretationBand>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentInterpretationBand` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentInterpretationBand` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyEdge = {
+  __typename?: 'PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByInterpretationBandId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentInterpretationBand` at the end of the edge. */
+  node: AssessmentInterpretationBand;
+};
+
+
+/** A `AssessmentInterpretationBand` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentInterpretationBandsByAssessmentResultUnlockPaymentIdAndInterpretationBandIdManyToManyEdgeAssessmentResultsByInterpretationBandIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 /** A connection to a list of `AssessmentSession` values, with data from `AssessmentCouple`. */
@@ -6419,6 +6040,42 @@ export type PaymentAssessmentTypesByAssessmentCouplePaymentIdAndAssessmentTypeCo
   orderBy?: InputMaybe<Array<AssessmentCouplesOrderBy>>;
 };
 
+/** A connection to a list of `AssessmentType` values, with data from `AssessmentResult`. */
+export type PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyConnection = {
+  __typename?: 'PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyConnection';
+  /** A list of edges which contains the `AssessmentType`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyEdge>;
+  /** A list of `AssessmentType` objects. */
+  nodes: Array<AssessmentType>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentType` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentType` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyEdge = {
+  __typename?: 'PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByAssessmentTypeCode: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentType` at the end of the edge. */
+  node: AssessmentType;
+};
+
+
+/** A `AssessmentType` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentAssessmentTypesByAssessmentResultUnlockPaymentIdAndAssessmentTypeCodeManyToManyEdgeAssessmentResultsByAssessmentTypeCodeArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
+};
+
 /** A connection to a list of `AssessmentType` values, with data from `AssessmentSession`. */
 export type PaymentAssessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeCodeManyToManyConnection = {
   __typename?: 'PaymentAssessmentTypesByAssessmentSessionPaymentIdAndAssessmentTypeCodeManyToManyConnection';
@@ -6467,6 +6124,8 @@ export type PaymentCondition = {
   razorpayOrderId?: InputMaybe<Scalars['String']['input']>;
   /** Checks for equality with the object’s `razorpayPaymentId` field. */
   razorpayPaymentId?: InputMaybe<Scalars['String']['input']>;
+  /** Checks for equality with the object’s `resultId` field. */
+  resultId?: InputMaybe<Scalars['UUID']['input']>;
   /** Checks for equality with the object’s `status` field. */
   status?: InputMaybe<PaymentStatus>;
   /** Checks for equality with the object’s `userId` field. */
@@ -6489,6 +6148,42 @@ export enum PaymentStatus {
   Failed = 'FAILED',
   Refunded = 'REFUNDED'
 }
+
+/** A connection to a list of `User` values, with data from `AssessmentResult`. */
+export type PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyConnection = {
+  __typename?: 'PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyConnection';
+  /** A list of edges which contains the `User`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyEdge>;
+  /** A list of `User` objects. */
+  nodes: Array<User>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `User` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `User` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyEdge = {
+  __typename?: 'PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUserId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `User` at the end of the edge. */
+  node: User;
+};
+
+
+/** A `User` edge in the connection, with data from `AssessmentResult`. */
+export type PaymentUsersByAssessmentResultUnlockPaymentIdAndUserIdManyToManyEdgeAssessmentResultsByUserIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
+};
 
 /** A connection to a list of `User` values, with data from `AssessmentSession`. */
 export type PaymentUsersByAssessmentSessionPaymentIdAndUserIdManyToManyConnection = {
@@ -6563,6 +6258,8 @@ export enum PaymentsOrderBy {
   RazorpayOrderIdDesc = 'RAZORPAY_ORDER_ID_DESC',
   RazorpayPaymentIdAsc = 'RAZORPAY_PAYMENT_ID_ASC',
   RazorpayPaymentIdDesc = 'RAZORPAY_PAYMENT_ID_DESC',
+  ResultIdAsc = 'RESULT_ID_ASC',
+  ResultIdDesc = 'RESULT_ID_DESC',
   StatusAsc = 'STATUS_ASC',
   StatusDesc = 'STATUS_DESC',
   UserIdAsc = 'USER_ID_ASC',
@@ -6739,14 +6436,6 @@ export type Query = {
   assessmentTypes?: Maybe<AssessmentTypesConnection>;
   /** List all active assessment types available to users */
   availableAssessments: Array<AssessmentTypeInfo>;
-  /** Get a single `CouponTable`. */
-  couponTable?: Maybe<CouponTable>;
-  /** Get a single `CouponTable`. */
-  couponTableByCode?: Maybe<CouponTable>;
-  /** Get a single `CouponUsageTable`. */
-  couponUsageTable?: Maybe<CouponUsageTable>;
-  /** Get a single `CouponUsageTable`. */
-  couponUsageTableByPaymentId?: Maybe<CouponUsageTable>;
   /** Returns the current in-progress assessment session for the logged-in user and assessment type */
   currentAssessmentSession?: Maybe<AssessmentSession>;
   currentSessionId?: Maybe<Scalars['UUID']['output']>;
@@ -6766,10 +6455,6 @@ export type Query = {
    * Internal users always get hasPurchased: true.
    */
   currentUserWorkbookStatus?: Maybe<UserWorkbookStatusPayload>;
-  /** Retrieves an active, valid, and available coupon by code. Returns NULL if not found or invalid. */
-  getActiveCouponByCode?: Maybe<CouponTable>;
-  /** Returns three INDEPENDENT cohort comparisons: age-based (age range, any gender), gender-based (same gender, any age), and overall (all users). Each cohort is calculated separately and returns null only if that specific cohort has < 5 users. Excludes current user from all calculations. */
-  getCohortComparisonForResult?: Maybe<Scalars['JSON']['output']>;
   /**
    * Get the full results for a completed couples assessment.
    * Both partners must have completed before results are available.
@@ -6777,8 +6462,6 @@ export type Query = {
   getCoupleResults?: Maybe<CoupleResultsPayload>;
   /** Get the current status of a couples assessment (both partners' progress). */
   getCoupleStatus?: Maybe<CoupleStatusPayload>;
-  /** Reads and enables pagination through a set of `GetDemographicCohortStatsRecord`. */
-  getDemographicCohortStats?: Maybe<GetDemographicCohortStatsConnection>;
   getInterpretationBand?: Maybe<AssessmentInterpretationBand>;
   /** Returns the interpretation band for a given score */
   getInterpretationBandForScore?: Maybe<AssessmentInterpretationBand>;
@@ -6809,6 +6492,8 @@ export type Query = {
   reminderEmail?: Maybe<ReminderEmail>;
   /** Reads and enables pagination through a set of `ReminderEmail`. */
   reminderEmails?: Maybe<ReminderEmailsConnection>;
+  /** The result page for the signed-in owner of a result, or for an admin. */
+  resultReport: ResultReport;
   /**
    * Get score distribution across ranges (admin only)
    * Returns count and percentage for each score range: 0-20, 21-40, 41-60, 61-80, 81-100
@@ -6817,8 +6502,6 @@ export type Query = {
   upcomingWorkshopEvents: Array<WorkshopEvent>;
   /** Get a single `User`. */
   user?: Maybe<User>;
-  /** Reads and enables pagination through a set of `UserReminderStat`. */
-  userReminderStats?: Maybe<UserReminderStatsConnection>;
   /** Reads and enables pagination through a set of `User`. */
   users?: Maybe<UsersConnection>;
   /**
@@ -7323,30 +7006,6 @@ export type QueryAssessmentTypesArgs = {
 
 
 /** The root query type which gives access points into the data universe. */
-export type QueryCouponTableArgs = {
-  id: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryCouponTableByCodeArgs = {
-  code: Scalars['String']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryCouponUsageTableArgs = {
-  id: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryCouponUsageTableByPaymentIdArgs = {
-  paymentId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
 export type QueryCurrentAssessmentSessionArgs = {
   assessmentType?: InputMaybe<Scalars['String']['input']>;
 };
@@ -7359,18 +7018,6 @@ export type QueryCurrentUserPaymentStatusArgs = {
 
 
 /** The root query type which gives access points into the data universe. */
-export type QueryGetActiveCouponByCodeArgs = {
-  pCode: Scalars['String']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryGetCohortComparisonForResultArgs = {
-  pResultId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
 export type QueryGetCoupleResultsArgs = {
   coupleId: Scalars['UUID']['input'];
 };
@@ -7379,19 +7026,6 @@ export type QueryGetCoupleResultsArgs = {
 /** The root query type which gives access points into the data universe. */
 export type QueryGetCoupleStatusArgs = {
   coupleId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryGetDemographicCohortStatsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  pAssessmentTypeCode?: InputMaybe<Scalars['String']['input']>;
-  pUserAge?: InputMaybe<Scalars['Int']['input']>;
-  pUserGender?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -7472,6 +7106,12 @@ export type QueryReminderEmailsArgs = {
 
 
 /** The root query type which gives access points into the data universe. */
+export type QueryResultReportArgs = {
+  resultId: Scalars['UUID']['input'];
+};
+
+
+/** The root query type which gives access points into the data universe. */
 export type QueryScoreDistributionArgs = {
   assessmentType?: InputMaybe<Scalars['String']['input']>;
 };
@@ -7480,18 +7120,6 @@ export type QueryScoreDistributionArgs = {
 /** The root query type which gives access points into the data universe. */
 export type QueryUserArgs = {
   id: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryUserReminderStatsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<UserReminderStatCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<UserReminderStatsOrderBy>>;
 };
 
 
@@ -7757,11 +7385,35 @@ export enum ReminderType {
   PaidNoTest = 'PAID_NO_TEST',
   PaymentAbandoned = 'PAYMENT_ABANDONED',
   PaymentFailed = 'PAYMENT_FAILED',
+  ResultLocked = 'RESULT_LOCKED',
   SignupIdle = 'SIGNUP_IDLE',
   TestIncomplete = 'TEST_INCOMPLETE',
   WebinarInvite = 'WEBINAR_INVITE',
   WorkbookNoTest = 'WORKBOOK_NO_TEST'
 }
+
+export type ReportAreaName = {
+  __typename?: 'ReportAreaName';
+  color: Scalars['String']['output'];
+  displayOrder: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  sectionType: Scalars['String']['output'];
+};
+
+export type ReportSection = {
+  __typename?: 'ReportSection';
+  average?: Maybe<Scalars['Int']['output']>;
+  color: Scalars['String']['output'];
+  displayOrder: Scalars['Int']['output'];
+  gapSentence?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  maxScore: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  narrative?: Maybe<Scalars['String']['output']>;
+  score: Scalars['Int']['output'];
+  sectionType: Scalars['String']['output'];
+  subtitle?: Maybe<Scalars['String']['output']>;
+};
 
 export type ResendReportInput = {
   resultId: Scalars['UUID']['input'];
@@ -7796,6 +7448,37 @@ export type ResetPasswordPayload = {
   /** Our root query field type. Allows us to run any query from our mutation payload. */
   query?: Maybe<Query>;
   success?: Maybe<Scalars['Boolean']['output']>;
+};
+
+export type ResultReport = {
+  __typename?: 'ResultReport';
+  areas: Array<ReportAreaName>;
+  areasSummary: Scalars['String']['output'];
+  assessmentTypeCode: Scalars['String']['output'];
+  assessmentTypeName: Scalars['String']['output'];
+  compareTeaser: Scalars['String']['output'];
+  completedAt: Scalars['String']['output'];
+  /** Null while the result is locked. */
+  full?: Maybe<ResultReportFull>;
+  isUnlocked: Scalars['Boolean']['output'];
+  maxScore: Scalars['Int']['output'];
+  previewParagraphs: Array<Scalars['String']['output']>;
+  priceAmount: Scalars['Int']['output'];
+  resultId: Scalars['UUID']['output'];
+  stageLabel?: Maybe<Scalars['String']['output']>;
+  totalScore: Scalars['Int']['output'];
+  userFirstName: Scalars['String']['output'];
+};
+
+export type ResultReportFull = {
+  __typename?: 'ResultReportFull';
+  actions: Array<Scalars['String']['output']>;
+  cohortLabel?: Maybe<Scalars['String']['output']>;
+  compareSummary?: Maybe<Scalars['String']['output']>;
+  keyMindset?: Maybe<Scalars['String']['output']>;
+  paragraphs: Array<Scalars['String']['output']>;
+  sections: Array<ReportSection>;
+  standingSentence: Scalars['String']['output'];
 };
 
 export type RevokeAdminAccessInput = {
@@ -8270,107 +7953,6 @@ export type UpdateCouponPayload = {
   success: Scalars['Boolean']['output'];
 };
 
-/** All input for the `updateCouponTableByCode` mutation. */
-export type UpdateCouponTableByCodeInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** Unique coupon code (e.g., "LAUNCH50"). Case-insensitive. */
-  code: Scalars['String']['input'];
-  /** An object where the defined keys will be set on the `CouponTable` being updated. */
-  patch: CouponTablePatch;
-};
-
-/** All input for the `updateCouponTable` mutation. */
-export type UpdateCouponTableInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  id: Scalars['UUID']['input'];
-  /** An object where the defined keys will be set on the `CouponTable` being updated. */
-  patch: CouponTablePatch;
-};
-
-/** The output of our update `CouponTable` mutation. */
-export type UpdateCouponTablePayload = {
-  __typename?: 'UpdateCouponTablePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `CouponTable` that was updated by this mutation. */
-  couponTable?: Maybe<CouponTable>;
-  /** An edge for our `CouponTable`. May be used by Relay 1. */
-  couponTableEdge?: Maybe<CouponTablesEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** Reads a single `User` that is related to this `CouponTable`. */
-  user?: Maybe<User>;
-};
-
-
-/** The output of our update `CouponTable` mutation. */
-export type UpdateCouponTablePayloadCouponTableEdgeArgs = {
-  orderBy?: Array<CouponTablesOrderBy>;
-};
-
-/** All input for the `updateCouponUsageTableByPaymentId` mutation. */
-export type UpdateCouponUsageTableByPaymentIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `CouponUsageTable` being updated. */
-  patch: CouponUsageTablePatch;
-  paymentId: Scalars['UUID']['input'];
-};
-
-/** All input for the `updateCouponUsageTable` mutation. */
-export type UpdateCouponUsageTableInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  id: Scalars['UUID']['input'];
-  /** An object where the defined keys will be set on the `CouponUsageTable` being updated. */
-  patch: CouponUsageTablePatch;
-};
-
-/** The output of our update `CouponUsageTable` mutation. */
-export type UpdateCouponUsageTablePayload = {
-  __typename?: 'UpdateCouponUsageTablePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Reads a single `CouponTable` that is related to this `CouponUsageTable`. */
-  coupon?: Maybe<CouponTable>;
-  /** The `CouponUsageTable` that was updated by this mutation. */
-  couponUsageTable?: Maybe<CouponUsageTable>;
-  /** An edge for our `CouponUsageTable`. May be used by Relay 1. */
-  couponUsageTableEdge?: Maybe<CouponUsageTablesEdge>;
-  /** Reads a single `Payment` that is related to this `CouponUsageTable`. */
-  payment?: Maybe<Payment>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** Reads a single `User` that is related to this `CouponUsageTable`. */
-  user?: Maybe<User>;
-};
-
-
-/** The output of our update `CouponUsageTable` mutation. */
-export type UpdateCouponUsageTablePayloadCouponUsageTableEdgeArgs = {
-  orderBy?: Array<CouponUsageTablesOrderBy>;
-};
-
 export type UpdateInterpretationBandInput = {
   displayOrder?: InputMaybe<Scalars['Int']['input']>;
   displayRangeLabel?: InputMaybe<Scalars['String']['input']>;
@@ -8490,6 +8072,8 @@ export type User = {
   assessmentInterpretationBandsByAssessmentResultUserIdAndInterpretationBandId: UserAssessmentInterpretationBandsByAssessmentResultUserIdAndInterpretationBandIdManyToManyConnection;
   /** Reads and enables pagination through a set of `AssessmentResult`. */
   assessmentResults: AssessmentResultsConnection;
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByPaymentUserIdAndResultId: UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyConnection;
   /** Reads and enables pagination through a set of `AssessmentSession`. */
   assessmentSessions: AssessmentSessionsConnection;
   /** Reads and enables pagination through a set of `AssessmentType`. */
@@ -8498,16 +8082,6 @@ export type User = {
   assessmentTypesByAssessmentSessionUserIdAndAssessmentTypeCode: UserAssessmentTypesByAssessmentSessionUserIdAndAssessmentTypeCodeManyToManyConnection;
   /** Reads and enables pagination through a set of `AssessmentType`. */
   assessmentTypesByPaymentUserIdAndAssessmentTypeCode: UserAssessmentTypesByPaymentUserIdAndAssessmentTypeCodeManyToManyConnection;
-  /** Reads and enables pagination through a set of `CouponTable`. */
-  couponTablesByCouponUsageTableUserIdAndCouponId: UserCouponTablesByCouponUsageTableUserIdAndCouponIdManyToManyConnection;
-  /** Reads and enables pagination through a set of `CouponTable`. */
-  couponTablesByCreatedBy: CouponTablesConnection;
-  /** Reads and enables pagination through a set of `CouponTable`. */
-  couponTablesByPaymentUserIdAndCouponId: UserCouponTablesByPaymentUserIdAndCouponIdManyToManyConnection;
-  /** Reads and enables pagination through a set of `CouponTable`. */
-  couponTablesByWorkbookPurchaseUserIdAndCouponId: UserCouponTablesByWorkbookPurchaseUserIdAndCouponIdManyToManyConnection;
-  /** Reads and enables pagination through a set of `CouponUsageTable`. */
-  couponUsageTables: CouponUsageTablesConnection;
   createdAt: Scalars['Datetime']['output'];
   email: Scalars['String']['output'];
   gender: Scalars['String']['output'];
@@ -8518,9 +8092,10 @@ export type User = {
   /** User email verification status. Defaults to true until email verification is implemented. Set to false when two-factor authentication or email verification is added. */
   isVerified: Scalars['Boolean']['output'];
   name?: Maybe<Scalars['String']['output']>;
-  password?: Maybe<Scalars['String']['output']>;
   /** Reads and enables pagination through a set of `Payment`. */
   payments: PaymentsConnection;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByAssessmentResultUserIdAndUnlockPaymentId: UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyConnection;
   /** Reads and enables pagination through a set of `Payment`. */
   paymentsByAssessmentSessionUserIdAndPaymentId: UserPaymentsByAssessmentSessionUserIdAndPaymentIdManyToManyConnection;
   /** User phone number. Optional field that can be added by user after registration. */
@@ -8578,6 +8153,17 @@ export type UserAssessmentResultsArgs = {
 };
 
 
+export type UserAssessmentResultsByPaymentUserIdAndResultIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
+};
+
+
 export type UserAssessmentSessionsArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
@@ -8622,62 +8208,18 @@ export type UserAssessmentTypesByPaymentUserIdAndAssessmentTypeCodeArgs = {
 };
 
 
-export type UserCouponTablesByCouponUsageTableUserIdAndCouponIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<CouponTableCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<CouponTablesOrderBy>>;
-};
-
-
-export type UserCouponTablesByCreatedByArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<CouponTableCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<CouponTablesOrderBy>>;
-};
-
-
-export type UserCouponTablesByPaymentUserIdAndCouponIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<CouponTableCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<CouponTablesOrderBy>>;
-};
-
-
-export type UserCouponTablesByWorkbookPurchaseUserIdAndCouponIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<CouponTableCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<CouponTablesOrderBy>>;
-};
-
-
-export type UserCouponUsageTablesArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<CouponUsageTableCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<CouponUsageTablesOrderBy>>;
-};
-
-
 export type UserPaymentsArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
+};
+
+
+export type UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
   condition?: InputMaybe<PaymentCondition>;
@@ -8844,6 +8386,42 @@ export type UserAssessmentInterpretationBandsByAssessmentResultUserIdAndInterpre
   orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
+/** A connection to a list of `AssessmentResult` values, with data from `Payment`. */
+export type UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyConnection = {
+  __typename?: 'UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyConnection';
+  /** A list of edges which contains the `AssessmentResult`, info from the `Payment`, and the cursor to aid in pagination. */
+  edges: Array<UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyEdge>;
+  /** A list of `AssessmentResult` objects. */
+  nodes: Array<AssessmentResult>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `AssessmentResult` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `AssessmentResult` edge in the connection, with data from `Payment`. */
+export type UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyEdge = {
+  __typename?: 'UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyEdge';
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `AssessmentResult` at the end of the edge. */
+  node: AssessmentResult;
+  /** Reads and enables pagination through a set of `Payment`. */
+  paymentsByResultId: PaymentsConnection;
+};
+
+
+/** A `AssessmentResult` edge in the connection, with data from `Payment`. */
+export type UserAssessmentResultsByPaymentUserIdAndResultIdManyToManyEdgePaymentsByResultIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PaymentCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
+};
+
 /** A connection to a list of `AssessmentType` values, with data from `AssessmentResult`. */
 export type UserAssessmentTypesByAssessmentResultUserIdAndAssessmentTypeCodeManyToManyConnection = {
   __typename?: 'UserAssessmentTypesByAssessmentResultUserIdAndAssessmentTypeCodeManyToManyConnection';
@@ -8964,114 +8542,6 @@ export type UserCondition = {
   name?: InputMaybe<Scalars['String']['input']>;
 };
 
-/** A connection to a list of `CouponTable` values, with data from `CouponUsageTable`. */
-export type UserCouponTablesByCouponUsageTableUserIdAndCouponIdManyToManyConnection = {
-  __typename?: 'UserCouponTablesByCouponUsageTableUserIdAndCouponIdManyToManyConnection';
-  /** A list of edges which contains the `CouponTable`, info from the `CouponUsageTable`, and the cursor to aid in pagination. */
-  edges: Array<UserCouponTablesByCouponUsageTableUserIdAndCouponIdManyToManyEdge>;
-  /** A list of `CouponTable` objects. */
-  nodes: Array<CouponTable>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `CouponTable` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `CouponTable` edge in the connection, with data from `CouponUsageTable`. */
-export type UserCouponTablesByCouponUsageTableUserIdAndCouponIdManyToManyEdge = {
-  __typename?: 'UserCouponTablesByCouponUsageTableUserIdAndCouponIdManyToManyEdge';
-  /** Reads and enables pagination through a set of `CouponUsageTable`. */
-  couponUsageTablesByCouponId: CouponUsageTablesConnection;
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `CouponTable` at the end of the edge. */
-  node: CouponTable;
-};
-
-
-/** A `CouponTable` edge in the connection, with data from `CouponUsageTable`. */
-export type UserCouponTablesByCouponUsageTableUserIdAndCouponIdManyToManyEdgeCouponUsageTablesByCouponIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<CouponUsageTableCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<CouponUsageTablesOrderBy>>;
-};
-
-/** A connection to a list of `CouponTable` values, with data from `Payment`. */
-export type UserCouponTablesByPaymentUserIdAndCouponIdManyToManyConnection = {
-  __typename?: 'UserCouponTablesByPaymentUserIdAndCouponIdManyToManyConnection';
-  /** A list of edges which contains the `CouponTable`, info from the `Payment`, and the cursor to aid in pagination. */
-  edges: Array<UserCouponTablesByPaymentUserIdAndCouponIdManyToManyEdge>;
-  /** A list of `CouponTable` objects. */
-  nodes: Array<CouponTable>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `CouponTable` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `CouponTable` edge in the connection, with data from `Payment`. */
-export type UserCouponTablesByPaymentUserIdAndCouponIdManyToManyEdge = {
-  __typename?: 'UserCouponTablesByPaymentUserIdAndCouponIdManyToManyEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `CouponTable` at the end of the edge. */
-  node: CouponTable;
-  /** Reads and enables pagination through a set of `Payment`. */
-  paymentsByCouponId: PaymentsConnection;
-};
-
-
-/** A `CouponTable` edge in the connection, with data from `Payment`. */
-export type UserCouponTablesByPaymentUserIdAndCouponIdManyToManyEdgePaymentsByCouponIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PaymentCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PaymentsOrderBy>>;
-};
-
-/** A connection to a list of `CouponTable` values, with data from `WorkbookPurchase`. */
-export type UserCouponTablesByWorkbookPurchaseUserIdAndCouponIdManyToManyConnection = {
-  __typename?: 'UserCouponTablesByWorkbookPurchaseUserIdAndCouponIdManyToManyConnection';
-  /** A list of edges which contains the `CouponTable`, info from the `WorkbookPurchase`, and the cursor to aid in pagination. */
-  edges: Array<UserCouponTablesByWorkbookPurchaseUserIdAndCouponIdManyToManyEdge>;
-  /** A list of `CouponTable` objects. */
-  nodes: Array<CouponTable>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `CouponTable` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `CouponTable` edge in the connection, with data from `WorkbookPurchase`. */
-export type UserCouponTablesByWorkbookPurchaseUserIdAndCouponIdManyToManyEdge = {
-  __typename?: 'UserCouponTablesByWorkbookPurchaseUserIdAndCouponIdManyToManyEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `CouponTable` at the end of the edge. */
-  node: CouponTable;
-  /** Reads and enables pagination through a set of `WorkbookPurchase`. */
-  workbookPurchasesByCouponId: WorkbookPurchasesConnection;
-};
-
-
-/** A `CouponTable` edge in the connection, with data from `WorkbookPurchase`. */
-export type UserCouponTablesByWorkbookPurchaseUserIdAndCouponIdManyToManyEdgeWorkbookPurchasesByCouponIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<WorkbookPurchaseCondition>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<WorkbookPurchasesOrderBy>>;
-};
-
 export type UserInfo = {
   __typename?: 'UserInfo';
   createdAt: Scalars['Datetime']['output'];
@@ -9084,44 +8554,13 @@ export type UserInfo = {
   updatedAt: Scalars['Datetime']['output'];
 };
 
-/** An input for mutations affecting `User` */
-export type UserInput = {
-  age: Scalars['Int']['input'];
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  email: Scalars['String']['input'];
-  gender: Scalars['String']['input'];
-  id?: InputMaybe<Scalars['UUID']['input']>;
-  isAdmin?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Indicates if user is internal (can test without payment and delete assessments). Admins are always internal. */
-  isInternal?: InputMaybe<Scalars['Boolean']['input']>;
-  /** User email verification status. Defaults to true until email verification is implemented. Set to false when two-factor authentication or email verification is added. */
-  isVerified?: InputMaybe<Scalars['Boolean']['input']>;
-  name?: InputMaybe<Scalars['String']['input']>;
-  password?: InputMaybe<Scalars['String']['input']>;
-  /** User phone number. Optional field that can be added by user after registration. */
-  phoneNumber?: InputMaybe<Scalars['String']['input']>;
-  type?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
 /** Represents an update to a `User`. Fields that are set will be updated. */
 export type UserPatch = {
   age?: InputMaybe<Scalars['Int']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  email?: InputMaybe<Scalars['String']['input']>;
   gender?: InputMaybe<Scalars['String']['input']>;
-  id?: InputMaybe<Scalars['UUID']['input']>;
-  isAdmin?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Indicates if user is internal (can test without payment and delete assessments). Admins are always internal. */
-  isInternal?: InputMaybe<Scalars['Boolean']['input']>;
-  /** User email verification status. Defaults to true until email verification is implemented. Set to false when two-factor authentication or email verification is added. */
-  isVerified?: InputMaybe<Scalars['Boolean']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
-  password?: InputMaybe<Scalars['String']['input']>;
   /** User phone number. Optional field that can be added by user after registration. */
   phoneNumber?: InputMaybe<Scalars['String']['input']>;
-  type?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
 };
 
 export type UserPaymentStatusPayload = {
@@ -9131,6 +8570,42 @@ export type UserPaymentStatusPayload = {
   hasPaid: Scalars['Boolean']['output'];
   paymentId?: Maybe<Scalars['UUID']['output']>;
   status?: Maybe<Scalars['String']['output']>;
+};
+
+/** A connection to a list of `Payment` values, with data from `AssessmentResult`. */
+export type UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyConnection = {
+  __typename?: 'UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyConnection';
+  /** A list of edges which contains the `Payment`, info from the `AssessmentResult`, and the cursor to aid in pagination. */
+  edges: Array<UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyEdge>;
+  /** A list of `Payment` objects. */
+  nodes: Array<Payment>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** The count of *all* `Payment` you could get from the connection. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyEdge = {
+  __typename?: 'UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyEdge';
+  /** Reads and enables pagination through a set of `AssessmentResult`. */
+  assessmentResultsByUnlockPaymentId: AssessmentResultsConnection;
+  /** A cursor for use in pagination. */
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  /** The `Payment` at the end of the edge. */
+  node: Payment;
+};
+
+
+/** A `Payment` edge in the connection, with data from `AssessmentResult`. */
+export type UserPaymentsByAssessmentResultUserIdAndUnlockPaymentIdManyToManyEdgeAssessmentResultsByUnlockPaymentIdArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<AssessmentResultCondition>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<AssessmentResultsOrderBy>>;
 };
 
 /** A connection to a list of `Payment` values, with data from `AssessmentSession`. */
@@ -9168,70 +8643,6 @@ export type UserPaymentsByAssessmentSessionUserIdAndPaymentIdManyToManyEdgeAsses
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<AssessmentSessionsOrderBy>>;
 };
-
-/** Aggregated reminder statistics per user and reminder type */
-export type UserReminderStat = {
-  __typename?: 'UserReminderStat';
-  firstReminderSent?: Maybe<Scalars['Datetime']['output']>;
-  lastReminderSent?: Maybe<Scalars['Datetime']['output']>;
-  reminderCount?: Maybe<Scalars['BigInt']['output']>;
-  reminderType?: Maybe<ReminderType>;
-  userId?: Maybe<Scalars['UUID']['output']>;
-};
-
-/**
- * A condition to be used against `UserReminderStat` object types. All fields are
- * tested for equality and combined with a logical ‘and.’
- */
-export type UserReminderStatCondition = {
-  /** Checks for equality with the object’s `firstReminderSent` field. */
-  firstReminderSent?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `lastReminderSent` field. */
-  lastReminderSent?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `reminderCount` field. */
-  reminderCount?: InputMaybe<Scalars['BigInt']['input']>;
-  /** Checks for equality with the object’s `reminderType` field. */
-  reminderType?: InputMaybe<ReminderType>;
-  /** Checks for equality with the object’s `userId` field. */
-  userId?: InputMaybe<Scalars['UUID']['input']>;
-};
-
-/** A connection to a list of `UserReminderStat` values. */
-export type UserReminderStatsConnection = {
-  __typename?: 'UserReminderStatsConnection';
-  /** A list of edges which contains the `UserReminderStat` and cursor to aid in pagination. */
-  edges: Array<UserReminderStatsEdge>;
-  /** A list of `UserReminderStat` objects. */
-  nodes: Array<UserReminderStat>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `UserReminderStat` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `UserReminderStat` edge in the connection. */
-export type UserReminderStatsEdge = {
-  __typename?: 'UserReminderStatsEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `UserReminderStat` at the end of the edge. */
-  node: UserReminderStat;
-};
-
-/** Methods to use when ordering `UserReminderStat`. */
-export enum UserReminderStatsOrderBy {
-  FirstReminderSentAsc = 'FIRST_REMINDER_SENT_ASC',
-  FirstReminderSentDesc = 'FIRST_REMINDER_SENT_DESC',
-  LastReminderSentAsc = 'LAST_REMINDER_SENT_ASC',
-  LastReminderSentDesc = 'LAST_REMINDER_SENT_DESC',
-  Natural = 'NATURAL',
-  ReminderCountAsc = 'REMINDER_COUNT_ASC',
-  ReminderCountDesc = 'REMINDER_COUNT_DESC',
-  ReminderTypeAsc = 'REMINDER_TYPE_ASC',
-  ReminderTypeDesc = 'REMINDER_TYPE_DESC',
-  UserIdAsc = 'USER_ID_ASC',
-  UserIdDesc = 'USER_ID_DESC'
-}
 
 export type UserWorkbookStatusPayload = {
   __typename?: 'UserWorkbookStatusPayload';
@@ -9292,7 +8703,10 @@ export type UsersWithoutAssessmentPayload = {
 };
 
 export type ValidateCouponInput = {
+  assessmentType?: InputMaybe<Scalars['String']['input']>;
   code: Scalars['String']['input'];
+  /** Price the coupon against the workbook instead of an assessment. */
+  forWorkbook?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type ValidateCouponPayload = {
@@ -9335,8 +8749,6 @@ export type VerifyWorkbookPaymentPayload = {
 export type WorkbookPurchase = {
   __typename?: 'WorkbookPurchase';
   amountInr: Scalars['Int']['output'];
-  /** Reads a single `CouponTable` that is related to this `WorkbookPurchase`. */
-  coupon?: Maybe<CouponTable>;
   couponId?: Maybe<Scalars['UUID']['output']>;
   createdAt: Scalars['Datetime']['output'];
   discountAmountInr: Scalars['Int']['output'];

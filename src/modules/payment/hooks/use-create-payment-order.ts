@@ -1,12 +1,19 @@
 import { capturePaymentError } from '@/lib/analytics';
-import { AssessmentTypeCode, DEFAULT_ASSESSMENT_TYPE } from '@/modules/assessment/constants';
+import { DEFAULT_ASSESSMENT_TYPE } from '@/modules/assessment/constants';
 import { useMutation } from '@apollo/client/react';
 import posthog from 'posthog-js';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { CreatePaymentOrderDoc } from '../graphql';
-import type { RazorpayErrorResponse, RazorpayInstance, RazorpaySuccessResponse } from '../types';
-import { cleanupRazorpay, closeRazorpayInstance, initializeRazorpay, openRazorpayCheckout } from '../utils';
+import type { InitiatePaymentOptions, RazorpayInstance, RazorpaySuccessResponse } from '../types';
+import {
+  cleanupRazorpay,
+  closeRazorpayInstance,
+  initializeRazorpay,
+  isAlreadyUnlockedError,
+  openRazorpayCheckout,
+  PAYMENT_UNCONFIRMED_MESSAGE,
+} from '../utils';
 import { useVerifyPayment } from './use-verify-payment';
 
 export const useCreatePaymentOrder = () => {
@@ -26,6 +33,10 @@ export const useCreatePaymentOrder = () => {
 
   const [createOrderMutation, { data, loading, error }] = useMutation(CreatePaymentOrderDoc, {
     onError: (error) => {
+      setIsProcessing(false);
+      // The dialog handles this one by reloading the report
+      if (isAlreadyUnlockedError(error)) return;
+
       console.error('Payment order creation error:', error);
 
       capturePaymentError(error, undefined, undefined);
@@ -35,17 +46,17 @@ export const useCreatePaymentOrder = () => {
       const errorMessage = isDev
         ? `Failed to create payment order. ${error.message}`
         : 'Failed to create payment order. Please try again.';
-      toast.error(errorMessage);
-      setIsProcessing(false);
+      toast.error(errorMessage, { id: 'payment-error' });
     },
   });
 
-  const createPaymentOrder = async (
-    onSuccess: (paymentId: string | null) => void,
-    onFailure?: (error: RazorpayErrorResponse | Error) => void,
-    couponCode?: string,
-    assessmentType: AssessmentTypeCode = DEFAULT_ASSESSMENT_TYPE
-  ) => {
+  const createPaymentOrder = async ({
+    resultId,
+    couponCode,
+    assessmentType = DEFAULT_ASSESSMENT_TYPE,
+    onSuccess,
+    onFailure,
+  }: InitiatePaymentOptions) => {
     setIsProcessing(true);
 
     try {
@@ -61,6 +72,7 @@ export const useCreatePaymentOrder = () => {
       const result = await createOrderMutation({
         variables: {
           input: {
+            resultId,
             couponCode: couponCode || undefined,
             assessmentType,
           },
@@ -81,15 +93,11 @@ export const useCreatePaymentOrder = () => {
           coupon_applied: orderData.couponApplied,
         });
 
-        // Show success message
-        toast.success(
-          orderData.couponMessage || 'Payment completed! Assessment is now FREE (100% discount)'
-        );
-
         setIsProcessing(false);
+        cleanupRazorpay();
 
-        // Notify success with null paymentId (backend auto-created payment)
-        onSuccess(null);
+        // The backend recorded the payment and unlocked the result
+        onSuccess();
         return;
       }
 
@@ -127,7 +135,7 @@ export const useCreatePaymentOrder = () => {
         currency: orderData.currency,
         orderId: orderData.orderId,
         name: 'Silver Spring',
-        description: 'Psychometric Assessment Test',
+        description: 'Silver Spring detailed report',
         prefill: {
           // These can be filled from current user context if needed
         },
@@ -147,17 +155,15 @@ export const useCreatePaymentOrder = () => {
                 amount: orderData.amount,
                 currency: orderData.currency,
               });
-              // Step 5: Notify success (no subscription to refetch)
-              onSuccess(verificationResult.paymentId);
+              // Step 5: Notify success; the caller refetches the report
+              onSuccess();
             } else {
-              toast.error(
-                verificationResult.message || 'Payment verification failed. Please contact support.'
-              );
+              toast.error(PAYMENT_UNCONFIRMED_MESSAGE, { duration: Infinity });
             }
           } catch (verifyError) {
             console.error('Payment verification error:', verifyError);
             posthog.captureException(verifyError);
-            toast.error('Failed to verify payment. Please contact support.');
+            toast.error(PAYMENT_UNCONFIRMED_MESSAGE, { duration: Infinity });
           } finally {
             setIsProcessing(false);
             closeRazorpayInstance(razorpayInstanceRef.current);

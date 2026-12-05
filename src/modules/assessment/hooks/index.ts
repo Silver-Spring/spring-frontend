@@ -3,7 +3,7 @@ export * from './use-complete-assessment';
 export * from './use-current-session';
 export * from './use-session-questions';
 export * from './use-assessment-progress';
-export * from './use-assessment-results';
+export * from './use-result-report';
 export * from './use-resend-report';
 export * from './use-download-report';
 export * from './use-admin-stats';

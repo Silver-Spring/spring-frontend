@@ -69,7 +69,7 @@ export function FeaturesBento() {
           Everything you&apos;ll <span className="text-primary">discover</span>
         </h2>
         <p className="mx-auto max-w-2xl text-pretty text-muted-foreground">
-          Your assessment unlocks comprehensive insights into your retirement readiness.
+          Your score and stage are free. The detailed report and PDF are an optional paid unlock.
         </p>
       </div>
 

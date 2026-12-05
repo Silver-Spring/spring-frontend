@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-The **Silver Spring** frontend — a Next.js app for a retirement readiness psychometric assessment platform. Users register, pay via Razorpay, take a scored assessment, and receive a PDF report. Admins manage assessment types, questions, bands, and view analytics via a sidebar dashboard.
+The **Silver Spring** frontend — a Next.js app for a retirement readiness psychometric assessment platform. Users register, take the scored assessment for free and see their score and stage, then pay via Razorpay to unlock the detailed report and its PDF. There are no refunds after purchase. Admins manage assessment types, questions, bands, and view analytics via a sidebar dashboard.
 
 ---
 
@@ -32,10 +32,9 @@ No test suite exists in this codebase.
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `/`                                                                     | Redirects to `/assessment` (authed) or `/auth/login`                                                                                 |
 | `/auth/*`                                                               | Login, register, forgot/reset password                                                                                               |
-| `/assessment`                                                           | AssessmentStatus hub — shows current state (not paid / ready / in-progress / done)                                                   |
-| `/assessment/cori`                                                      | CORI (Couples Retirement Index) landing page — dyadic flow with Partner A (pays + gets invite code) and Partner B (joins via code)   |
-| `/assessment/[sessionId]`                                               | Question-by-question assessment flow (handles both SSRI/PRAI solo and CORI dyadic sessions)                                          |
-| `/assessment/results/[resultId]`                                        | Results report page                                                                                                                  |
+| `/assessment`                                                           | AssessmentStatus hub — shows current state (ready to start / in progress / done); starting needs no payment                          |
+| `/assessment/[sessionId]`                                               | Question-by-question assessment flow                                                                                                 |
+| `/assessment/results/[resultId]`                                        | Report page: a free preview while locked, the full report and PDF download once unlocked                                             |
 | `/admin`                                                                | Dashboard overview                                                                                                                   |
 | `/admin/assessment`                                                     | Assessment workspace (types, sections, questions, bands, template content) — all views are query-param driven (`?view=...&type=...`) |
 | `/admin/users`, `/admin/analytics`, `/admin/payments`, `/admin/coupons` | Supporting admin pages                                                                                                               |
@@ -76,14 +75,17 @@ modules/
     schema/           # Zod schemas for admin forms
   assessment/
     components/       # User-facing assessment UI (SSRI/PRAI)
+      report/         # Result page: locked and unlocked report, unlock dialog, wheel, comparison bars, PDF showcase
     constants/        # AssessmentTypeCode, formatPriceFromPaise, TEMPLATE_CONTENT_KEYS
-    graphql/          # Session, question, response, results, couple-assessment documents
-    hooks/            # use-question-flow, use-submit-or-update-response, use-start-couple-assessment, etc.
-    cori/
-      components/     # CORI landing page: cori-page, cori-hero, cori-pricing, cori-invite-reveal, etc.
+    graphql/          # Session, question, response and result-report documents
+    hooks/            # use-question-flow, use-submit-or-update-response, use-result-report, etc.
   auth/               # Login/register/logout, useCurrentUser, TOKEN_NAME cookie key
   payment/            # Razorpay create-order + verify-payment hooks
 ```
+
+### Locked and unlocked results
+
+The backend's `resultReport` query drives the report page: `full` is null while a result is locked, so locked areas render placeholders only and never real report text or area scores. Only text personalised by score comes from the database; the rest is static copy. The price comes from the assessment type. Paying (or a 100% coupon) unlocks one result, and the PDF download returns 402 until then.
 
 ### Admin assessment workspace
 

@@ -48,8 +48,8 @@ export function DiscoverSection() {
           {"What You'll Discover"}
         </h2>
         <p className="mx-auto max-w-2xl text-pretty text-muted-foreground">
-          Your assessment unlocks a comprehensive view of your retirement readiness on the
-          non-financial aspects of retirement
+          Your free assessment shows where you stand. The detailed report and PDF are an optional paid
+          unlock.
         </p>
       </div>
 

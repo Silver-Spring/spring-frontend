@@ -10,6 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import { DEFAULT_ASSESSMENT_TYPE } from '@/modules/assessment/constants';
 import { useValidateCoupon } from '@/modules/payment/hooks';
 import { Tag, Check } from 'lucide-react';
 import { toast } from 'sonner';
@@ -40,7 +41,7 @@ export const CouponInput = ({ onCouponApplied, onCouponRemoved }: CouponInputPro
     setError(null);
 
     try {
-      const result = await validateCoupon(couponCode);
+      const result = await validateCoupon(couponCode, DEFAULT_ASSESSMENT_TYPE, true);
 
       if (result?.valid) {
         setAppliedCoupon({
@@ -53,7 +54,7 @@ export const CouponInput = ({ onCouponApplied, onCouponRemoved }: CouponInputPro
         // Show special message for 100% discount
         if (result.finalAmount === 0) {
           toast.success(
-            '🎉 ' + (result.message || 'Coupon applied! Assessment is FREE (100% discount)')
+            '🎉 ' + (result.message || 'Coupon applied! It is now FREE (100% discount)')
           );
         } else {
           toast.success(result.message || 'Coupon applied successfully!');

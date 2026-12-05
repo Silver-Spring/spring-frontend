@@ -131,6 +131,12 @@ export const useDownloadReport = () => {
             return;
           }
 
+          if (response.status === 402) {
+            if (newWindow) newWindow.close();
+            reject(new Error('Unlock your report to download the PDF.'));
+            return;
+          }
+
           if (response.status === 403) {
             if (newWindow) newWindow.close();
             reject(new Error('You do not have permission to download this report.'));

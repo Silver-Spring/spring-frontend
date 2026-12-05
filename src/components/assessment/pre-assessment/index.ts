@@ -3,7 +3,6 @@ export * from './discover-section';
 export * from './dimensions-section';
 export * from './how-it-works-section';
 export * from './experience-preview-section';
-export * from './pricing-section';
 export * from './cta-section';
 export * from './features-bento';
 export * from './testimonials-section';

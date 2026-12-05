@@ -133,12 +133,12 @@ export const AssessmentPage = ({ sessionId }: AssessmentPageProps) => {
 
       const result = await completeAssessment(sessionId);
 
-      if (result.success && result.result?.id) {
+      if (result.success && result.resultId) {
         posthog.capture('assessment_completed', {
           session_id: sessionId,
-          result_id: result.result.id,
+          result_id: result.resultId,
         });
-        router.replace(`/assessment/results/${result.result.id}`);
+        router.replace(`/assessment/results/${result.resultId}`);
       } else {
         setShowCompletionMessage(false);
         toast.error(result.message || 'Failed to complete assessment. Please try again.');

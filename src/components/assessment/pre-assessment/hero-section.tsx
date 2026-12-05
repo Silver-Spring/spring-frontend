@@ -32,7 +32,7 @@ export function HeroSection({ onCtaClick, isLoading, isInProgress = false }: Her
           <p className="mb-10 max-w-2xl text-pretty text-lg text-muted-foreground md:text-xl">
             {isInProgress
               ? 'Pick up where you left off. Your responses have been saved and you can complete your assessment at your own pace.'
-              : 'A 15-minute psychometric assessment that reveals your complete readiness picture across 5 key dimensions of well-being.'}
+              : 'A free 15-minute psychometric assessment that shows your readiness score and stage. The detailed report across 5 dimensions of well-being is an optional paid unlock.'}
           </p>
 
           <div className="mb-16 flex flex-col items-center gap-4 sm:flex-row">
@@ -45,7 +45,7 @@ export function HeroSection({ onCtaClick, isLoading, isInProgress = false }: Her
               {isLoading ? (
                 <>
                   <Spinner className="size-4" />
-                  {isLoading ? 'Processing Payment...' : 'Starting Assessment...'}
+                  Starting Assessment...
                 </>
               ) : (
                 <>
