@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd ../spring-backend && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 WORKSHOP_REGISTER_RATE_LIMIT=1000 corepack yarn dev"
+      ],
+      "port": 5001
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev"
+      ],
+      "port": 3000
+    }
+  ]
+}
